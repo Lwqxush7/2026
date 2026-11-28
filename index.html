@@ -49,24 +49,126 @@
 </script>
 
 <style>
-:root{
+:root,
+html[data-theme="blue"]{
   --bg: #070e1c;
+  --bg-grad:
+    radial-gradient(58% 46% at 10% 6%, rgba(56,189,248,0.28), transparent 68%),
+    radial-gradient(50% 42% at 92% 14%, rgba(124,108,230,0.26), transparent 68%),
+    radial-gradient(62% 52% at 72% 94%, rgba(34,211,238,0.18), transparent 70%),
+    radial-gradient(45% 40% at 6% 84%, rgba(59,130,246,0.22), transparent 70%),
+    linear-gradient(180deg, #091326 0%, #060c18 100%);
+  --grid-line: rgba(125,185,255,0.045);
+  --h1-grad: linear-gradient(135deg, #ffffff 0%, #dbeafe 55%, #7dd3fc 100%);
   --parchment: #eef4fc;
   --gold: #5eb8ff;
   --ember: #3f8ed9;
   --cyan: #38bdf8;
+  --accent-bright: #7dd3fc;
+  --accent-soft: #bae6fd;
+  --accent-deep: #3b82f6;
+  --accent-rgb: 56, 189, 248;
   --mint: #34d399;
   --amber: #fbbf24;
   --coral: #fb7185;
   --rest: #8b7cf6;
   --muted: #93a7c2;
-  --glass: rgba(16,29,52,0.58);
+  --glass: rgba(11, 22, 42, 0.56);
+  --glass-mobile: rgba(12, 24, 46, 0.72);
+  --glass-border: rgba(162, 212, 255, 0.22);
+  --glass-rim-bottom: rgba(56, 189, 248, 0.10);
+  --rim-top: rgba(165, 224, 255, 0.62);
+  --sheen-a: rgba(165, 224, 255, 0.18);
+  --sheen-b: rgba(139, 124, 246, 0.07);
   --glass-strong: rgba(13,24,44,0.78);
   --glass-line: rgba(142,197,255,0.20);
   --panel-line: rgba(142,197,255,0.14);
   --glass-shadow: 0 12px 36px rgba(2,8,20,0.48), inset 0 1px 0 rgba(255,255,255,0.20);
+  --modal-bg: rgba(12, 23, 44, 0.86);
+  --brief-bg: rgba(14, 26, 46, 0.94);
+  --hover-card-bg: rgba(13, 24, 42, 0.97);
+  --select-bg: #122036;
+  --day-full-bg: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+  --day-full-shadow: 0 2px 10px rgba(14,165,233,0.32);
+  --day-full-check: #ffffff;
   --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
   --mono: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+html[data-theme="red"]{
+  --bg: #120509;
+  --bg-grad:
+    radial-gradient(58% 46% at 10% 6%, rgba(244,63,94,0.26), transparent 68%),
+    radial-gradient(50% 42% at 92% 14%, rgba(225,29,72,0.24), transparent 68%),
+    radial-gradient(62% 52% at 72% 94%, rgba(251,113,133,0.15), transparent 70%),
+    radial-gradient(45% 40% at 6% 84%, rgba(190,18,60,0.24), transparent 70%),
+    linear-gradient(180deg, #19070d 0%, #0b0306 100%);
+  --grid-line: rgba(251,113,133,0.045);
+  --h1-grad: linear-gradient(135deg, #ffffff 0%, #ffe4e6 55%, #fda4af 100%);
+  --parchment: #fdf2f4;
+  --gold: #fb7185;
+  --ember: #e11d48;
+  --cyan: #f43f5e;
+  --accent-bright: #fda4af;
+  --accent-soft: #ffe4e6;
+  --accent-deep: #be123c;
+  --accent-rgb: 244, 63, 94;
+  --rest: #c084fc;
+  --muted: #c8a2ad;
+  --glass: rgba(34, 11, 19, 0.58);
+  --glass-mobile: rgba(34, 11, 19, 0.76);
+  --glass-border: rgba(253, 164, 175, 0.22);
+  --glass-rim-bottom: rgba(244, 63, 94, 0.12);
+  --rim-top: rgba(254, 205, 211, 0.56);
+  --sheen-a: rgba(253, 164, 175, 0.19);
+  --sheen-b: rgba(244, 63, 94, 0.08);
+  --glass-strong: rgba(30, 10, 17, 0.82);
+  --glass-line: rgba(253,164,175,0.22);
+  --panel-line: rgba(253,164,175,0.15);
+  --modal-bg: rgba(30, 10, 17, 0.90);
+  --brief-bg: rgba(28, 9, 16, 0.95);
+  --hover-card-bg: rgba(28, 9, 16, 0.97);
+  --select-bg: #240c14;
+  --day-full-bg: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+  --day-full-shadow: 0 2px 12px rgba(244,63,94,0.36);
+  --day-full-check: #ffffff;
+}
+html[data-theme="gold"]{
+  --bg: #050506;
+  --bg-grad:
+    radial-gradient(56% 44% at 12% 8%, rgba(245,196,81,0.19), transparent 68%),
+    radial-gradient(48% 40% at 90% 14%, rgba(217,119,6,0.15), transparent 68%),
+    radial-gradient(60% 48% at 70% 94%, rgba(250,204,21,0.10), transparent 72%),
+    radial-gradient(44% 38% at 8% 86%, rgba(161,98,7,0.14), transparent 70%),
+    linear-gradient(180deg, #0b0b0d 0%, #040405 100%);
+  --grid-line: rgba(245,196,81,0.042);
+  --h1-grad: linear-gradient(135deg, #fffbeb 0%, #fde68a 52%, #f59e0b 100%);
+  --parchment: #faf7ee;
+  --gold: #f5c451;
+  --ember: #d97706;
+  --cyan: #f5c451;
+  --accent-bright: #fde68a;
+  --accent-soft: #fef3c7;
+  --accent-deep: #d97706;
+  --accent-rgb: 245, 196, 81;
+  --rest: #a78bfa;
+  --muted: #b8ad94;
+  --glass: rgba(14, 14, 17, 0.70);
+  --glass-mobile: rgba(14, 14, 17, 0.84);
+  --glass-border: rgba(245, 196, 81, 0.24);
+  --glass-rim-bottom: rgba(245, 196, 81, 0.11);
+  --rim-top: rgba(253, 230, 138, 0.58);
+  --sheen-a: rgba(253, 230, 138, 0.16);
+  --sheen-b: rgba(217, 119, 6, 0.08);
+  --glass-strong: rgba(13, 13, 16, 0.86);
+  --glass-line: rgba(245,196,81,0.24);
+  --panel-line: rgba(245,196,81,0.16);
+  --modal-bg: rgba(13, 13, 16, 0.92);
+  --brief-bg: rgba(12, 12, 15, 0.96);
+  --hover-card-bg: rgba(12, 12, 15, 0.98);
+  --select-bg: #141418;
+  --day-full-bg: linear-gradient(135deg, #f5c451 0%, #d97706 100%);
+  --day-full-shadow: 0 2px 12px rgba(245,196,81,0.34);
+  --day-full-check: #161002;
 }
 *{box-sizing:border-box;}
 html{ background: var(--bg); scroll-behavior: smooth; }
@@ -76,48 +178,51 @@ body{
   background: transparent;
   color: var(--parchment);
   font-family: 'Georgia', 'Iowan Old Style', serif;
-  padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(44px + env(safe-area-inset-bottom, 0px));
+  padding: calc(26px + env(safe-area-inset-top, 0px)) 20px calc(44px + env(safe-area-inset-bottom, 0px));
 }
 /* Fütüristik uzay derinliği ve ince teknik koordinat ızgarası */
 body::before{
   content:'';
   position:fixed; inset:0; z-index:-2;
-  background:
-    radial-gradient(58% 46% at 10% 6%, rgba(56,189,248,0.28), transparent 68%),
-    radial-gradient(50% 42% at 92% 14%, rgba(124,108,230,0.26), transparent 68%),
-    radial-gradient(62% 52% at 72% 94%, rgba(34,211,238,0.18), transparent 70%),
-    radial-gradient(45% 40% at 6% 84%, rgba(59,130,246,0.22), transparent 70%),
-    linear-gradient(180deg, #091326 0%, #060c18 100%);
+  background: var(--bg-grad);
+  transition: background .35s ease;
 }
 body::after{
   content:'';
   position:fixed; inset:0; z-index:-1;
   pointer-events:none;
   background-image:
-    linear-gradient(to right, rgba(125,185,255,0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(125,185,255,0.045) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
 }
-.wrap{ max-width: 1060px; margin: 0 auto; }
-header{ margin-bottom: 20px; }
+.wrap{ max-width: 1120px; margin: 0 auto; }
+header{ margin-bottom: 18px; }
 .app-title-row{
   display:flex;
-  align-items:baseline;
+  align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:14px;
   flex-wrap:wrap;
-  margin:0 0 16px;
+  margin:0 0 15px;
+}
+.title-block{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  flex-wrap:wrap;
+  min-width:0;
 }
 h1{
-  font-size: clamp(26px, 3.2vw, 34px);
+  font-size: clamp(24px, 3vw, 33px);
   letter-spacing: 0.4px;
   margin: 0;
   font-weight: 400;
   color: var(--parchment);
   text-wrap: balance;
-  background: linear-gradient(135deg, #ffffff 0%, #dbeafe 55%, #7dd3fc 100%);
+  background: var(--h1-grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -128,18 +233,65 @@ h1{
   letter-spacing: 0.3px;
   white-space: nowrap;
 }
+.theme-switcher{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px;
+  border-radius:14px;
+  font-family:var(--sans);
+  flex-shrink:0;
+}
+.theme-btn{
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  border-radius:10px;
+  padding:6px 10px;
+  min-height:32px;
+  font:600 11.5px/1 var(--sans);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  transition:background .18s, border-color .18s, color .18s;
+}
+.theme-btn:hover{
+  color:var(--parchment);
+  background:rgba(255,255,255,0.06);
+}
+.theme-btn.active{
+  background:rgba(var(--accent-rgb), 0.18);
+  border-color:rgba(var(--accent-rgb), 0.55);
+  color:#fff;
+}
+.theme-btn:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:2px;
+}
+.theme-swatch{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  flex-shrink:0;
+  border:1px solid rgba(255,255,255,0.45);
+}
+.theme-swatch.blue{ background:linear-gradient(135deg, #38bdf8, #1d4ed8); }
+.theme-swatch.red{ background:linear-gradient(135deg, #fb7185, #9f1239); }
+.theme-swatch.gold{ background:linear-gradient(135deg, #fde68a 0%, #eab308 55%, #111114 100%); }
 
 /* ---- Çok Katmanlı Fütüristik Cam Panel ---- */
 .glass{
-  background: rgba(11, 22, 42, 0.56);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(155%);
   backdrop-filter: blur(18px) saturate(155%);
-  border: 1px solid rgba(162, 212, 255, 0.22);
+  border: 1px solid var(--glass-border);
   box-shadow:
     0 18px 46px rgba(2, 8, 22, 0.54),
     0 2px 10px rgba(2, 8, 22, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(56, 189, 248, 0.10);
+    inset 0 -1px 0 var(--glass-rim-bottom);
 }
 .tilt-3d{
   position: relative;
@@ -158,7 +310,7 @@ h1{
   pointer-events: none;
   z-index: -1;
   opacity: 0;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 18%), rgba(165, 224, 255, 0.18), rgba(139, 124, 246, 0.07) 44%, transparent 72%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 18%), var(--sheen-a), var(--sheen-b) 44%, transparent 72%);
   transition: opacity .24s ease;
 }
 .tilt-3d:hover::after,
@@ -180,12 +332,12 @@ h1{
   animation-delay: calc(var(--enter-i, 0) * 28ms);
 }
 
-/* ---- Üst sıra: 5 istatistik + 4 buton ---- */
+/* ---- Üst sıra: 5 istatistik + 6 buton ---- */
 .topbar{
   display:grid;
-  grid-template-columns: repeat(5, minmax(0,1fr)) repeat(4, 58px);
-  grid-auto-rows: 66px;
-  gap: 11px;
+  grid-template-columns: repeat(5, minmax(0,1fr)) repeat(6, 52px);
+  grid-auto-rows: 64px;
+  gap: 10px;
   align-items: stretch;
   font-family: var(--sans);
 }
@@ -201,32 +353,32 @@ h1{
 .stat::before{
   content:'';
   position:absolute; top:0; left:18%; right:18%; height:1px;
-  background: linear-gradient(90deg, transparent, rgba(165,224,255,0.62), transparent);
+  background: linear-gradient(90deg, transparent, var(--rim-top), transparent);
   pointer-events:none;
   z-index:-1;
 }
 .stat:hover{
   transform: perspective(900px) translate3d(0, -2px, 6px);
-  border-color: rgba(125,211,252,0.38);
+  border-color: rgba(var(--accent-rgb), 0.42);
 }
 .stat .num{
   font-family: var(--sans);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   font-size: 24px;
-  color: #7dd3fc;
+  color: var(--accent-bright);
   line-height:1;
-  text-shadow: 0 0 18px rgba(56,189,248,0.28);
+  text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.30);
 }
-.stat.rest-stat .num{ color: #c4b5fd; text-shadow: 0 0 18px rgba(139,124,246,0.28); }
+.stat.rest-stat .num{ color: var(--rest); text-shadow: 0 0 18px rgba(139,124,246,0.28); }
 .stat .lbl{
   font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: .6px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
 }
 .top-btn{
-  border-radius: 18px;
+  border-radius: 17px;
   color: var(--parchment);
-  font-size: 20px; line-height: 1;
+  font-size: 19px; line-height: 1;
   cursor: pointer;
   display:flex; align-items:center; justify-content:center;
   padding: 0;
@@ -235,41 +387,270 @@ h1{
 .top-btn::before{
   content:'';
   position:absolute; top:0; left:22%; right:22%; height:1px;
-  background: linear-gradient(90deg, transparent, rgba(165,224,255,0.52), transparent);
+  background: linear-gradient(90deg, transparent, var(--rim-top), transparent);
   pointer-events:none;
   z-index:-1;
 }
 .top-btn:hover{
-  background: rgba(56,189,248,0.16);
-  border-color: rgba(125,211,252,0.44);
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.48);
   transform: perspective(900px) translate3d(0, -2px, 6px);
-  box-shadow: 0 12px 28px rgba(2,8,20,0.48), 0 0 20px rgba(56,189,248,0.16);
+  box-shadow: 0 12px 28px rgba(2,8,20,0.48), 0 0 20px rgba(var(--accent-rgb), 0.18);
 }
 .top-btn:active{ transform: scale(0.95); }
 .top-btn:focus-visible,
 .futures-mini-btn:focus-visible,
 .futures-strip-reset:focus-visible,
-.routine-toggle-btn:focus-visible{
+.routine-toggle-btn:focus-visible,
+.today-open-btn:focus-visible,
+.goal-filter-select:focus-visible,
+.goal-filter-clear:focus-visible{
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
 
-@media (max-width: 820px){
-  .topbar{ grid-template-columns: repeat(6, minmax(0,1fr)); }
+@media (max-width: 900px){
+  .topbar{ grid-template-columns: repeat(6, minmax(0,1fr)); grid-auto-rows: 60px; }
   .stat{ grid-column: span 2; }
+  .stat:nth-child(4), .stat:nth-child(5){ grid-column: span 3; }
   .top-btn{ grid-column: span 1; }
-  .top-btn:nth-child(8), .top-btn:nth-child(9){ grid-column: span 3; }
 }
 
-/* ---- Üst Aylık Özet Şeridi (Yuvarlak Oran + 12 Ay Mini Şeridi) ---- */
-.futures-summary{
+/* ---- 2 Sütunlu Modüler Kokpit: Sol Bugün Canlı Odak + Sağ Aylık Özet ---- */
+.cockpit-grid{
   margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.34fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.today-cockpit{
   border-radius: 22px;
   padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--sans);
+  position: relative;
+  overflow: hidden;
+}
+.today-cockpit::before{
+  content:'';
+  position:absolute; top:0; left:10%; right:10%; height:1px;
+  background: linear-gradient(90deg, transparent, var(--rim-top), transparent);
+  pointer-events:none;
+  z-index:-1;
+}
+.today-cockpit-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.today-head-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.today-ring-wrap{
+  width:56px;
+  height:56px;
+  position:relative;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.today-ring-wrap .month-ring-pct{
+  font-size: 13px;
+  font-weight: 700;
+}
+.today-meta{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+}
+.today-kicker{
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--cyan);
+}
+.today-date-title{
+  font-family: Georgia, serif;
+  font-size: 17.5px;
+  color: #fff;
+  line-height: 1.2;
+}
+.today-sub{
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.today-open-btn{
+  background: rgba(var(--accent-rgb), 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.34);
+  color: var(--accent-soft);
+  border-radius: 11px;
+  padding: 7px 11px;
+  font: 600 11.5px/1.2 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background .16s, border-color .16s, color .16s;
+}
+.today-open-btn:hover{
+  background: rgba(var(--accent-rgb), 0.24);
+  border-color: rgba(var(--accent-rgb), 0.62);
+  color: #fff;
+}
+.today-rest-banner{
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: rgba(139, 124, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  color: #ddd6fe;
+  font-size: 12px;
+  font-weight: 600;
+}
+.today-goals-list{
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
-  gap: 18px;
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (max-width: 520px){
+  .today-goals-list{ grid-template-columns: 1fr; }
+}
+.today-goal-chip{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding: 7px 10px;
+  min-height: 36px;
+  border-radius: 11px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid var(--panel-line);
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--parchment);
+  transition: background .15s, border-color .15s;
+}
+.today-goal-chip:hover{
+  background: rgba(255,255,255,0.085);
+  border-color: rgba(var(--accent-rgb), 0.36);
+}
+.today-goal-chip.done{
+  background: rgba(var(--accent-rgb), 0.14);
+  border-color: rgba(var(--accent-rgb), 0.42);
+}
+.today-goal-chip input[type="checkbox"]{
+  width: 15px;
+  height: 15px;
+  accent-color: var(--ember);
+  flex-shrink: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.today-goal-chip span{
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.today-goal-chip.done span{
+  color: var(--accent-soft);
+}
+.today-empty-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.035);
+  border: 1px dashed var(--panel-line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.today-routine-box{
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--panel-line);
+  display:flex;
+  flex-direction:column;
+  gap: 7px;
+}
+.today-routine-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+}
+.today-routine-mode-lbl{
+  color: var(--accent-bright);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.today-routine-plan{
+  display:flex;
+  flex-direction:column;
+  gap: 5px;
+  max-height: 122px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.today-routine-line{
+  display:grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items:center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid transparent;
+  font-size: 12px;
+}
+.today-routine-line.is-now{
+  background: rgba(var(--accent-rgb), 0.14);
+  border-color: rgba(var(--accent-rgb), 0.48);
+}
+.today-routine-time{
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.today-routine-task{
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--parchment);
+}
+.today-routine-now-tag{
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--accent-bright);
+  white-space: nowrap;
+}
+
+/* ---- Sağ Kokpit: Aylık Özet Şeridi ---- */
+.futures-summary{
+  margin-top: 0;
+  border-radius: 22px;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
   font-family: var(--sans);
   position: relative;
   overflow: hidden;
@@ -277,9 +658,12 @@ h1{
 .futures-summary::before{
   content:'';
   position:absolute; top:0; left:8%; right:8%; height:1px;
-  background: linear-gradient(90deg, transparent, rgba(56,189,248,0.58), rgba(139,124,246,0.44), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.62), rgba(139,124,246,0.38), transparent);
   pointer-events:none;
   z-index:-1;
+}
+@media (max-width: 960px){
+  .cockpit-grid{ grid-template-columns: 1fr; }
 }
 .futures-summary-main{
   display:flex;
@@ -342,7 +726,7 @@ h1{
 .futures-status-text{
   font-size: 12px;
   font-weight: 600;
-  color: #bae6fd;
+  color: var(--accent-soft);
 }
 .futures-breakdown{
   font-size: 12px;
@@ -352,8 +736,8 @@ h1{
 }
 .futures-strip{
   min-width: 0;
-  border-left: 1px solid var(--panel-line);
-  padding-left: 18px;
+  border-top: 1px solid var(--panel-line);
+  padding-top: 12px;
 }
 .futures-strip-head{
   display:flex;
@@ -370,8 +754,8 @@ h1{
 }
 .futures-strip-reset{
   background: transparent;
-  border: 1px solid rgba(142,197,255,0.24);
-  color: #bae6fd;
+  border: 1px solid rgba(var(--accent-rgb), 0.30);
+  color: var(--accent-soft);
   border-radius: 8px;
   padding: 3px 9px;
   font: 600 11px/1.2 var(--sans);
@@ -380,8 +764,8 @@ h1{
   transition: background .15s, border-color .15s;
 }
 .futures-strip-reset:hover{
-  background: rgba(56,189,248,0.16);
-  border-color: rgba(56,189,248,0.48);
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.54);
 }
 .futures-mini-grid{
   display:grid;
@@ -390,7 +774,7 @@ h1{
 }
 .futures-mini-btn{
   background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(142,197,255,0.13);
+  border: 1px solid var(--panel-line);
   border-radius: 11px;
   padding: 7px 6px 6px;
   min-height: 44px;
@@ -405,17 +789,17 @@ h1{
   transition: background .15s, border-color .15s, transform .15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .futures-mini-btn:hover{
-  background: rgba(56,189,248,0.12);
-  border-color: rgba(125,211,252,0.38);
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.42);
   transform: translateY(-1px);
 }
 .futures-mini-btn.active{
-  background: rgba(56,189,248,0.18);
-  border-color: rgba(56,189,248,0.68);
-  box-shadow: inset 0 0 14px rgba(56,189,248,0.12);
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: rgba(var(--accent-rgb), 0.70);
+  box-shadow: inset 0 0 14px rgba(var(--accent-rgb), 0.14);
 }
 .futures-mini-btn.is-current .futures-mini-name{
-  color: #7dd3fc;
+  color: var(--accent-bright);
 }
 .futures-mini-top{
   display:flex;
@@ -447,13 +831,120 @@ h1{
   border-radius: 999px;
   transition: width .35s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@media (max-width: 860px){
-  .futures-summary{ grid-template-columns: 1fr; gap: 14px; }
-  .futures-strip{ border-left: 0; border-top: 1px solid var(--panel-line); padding-left: 0; padding-top: 12px; }
-}
 @media (max-width: 480px){
   .futures-mini-grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stat .lbl{ font-size: 8.8px; letter-spacing: 0.2px; }
+}
+
+/* ---- Takvim Araç Çubuğu: Tek Hedef Filtresi + Seri Rozetleri ---- */
+.cal-toolbar{
+  margin-top: 12px;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-family: var(--sans);
+  position: relative;
+  overflow: hidden;
+}
+.cal-toolbar::before{
+  content:'';
+  position:absolute; top:0; left:10%; right:10%; height:1px;
+  background: linear-gradient(90deg, transparent, var(--rim-top), transparent);
+  pointer-events:none;
+  z-index:-1;
+}
+.goal-filter-wrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  min-width:0;
+}
+.cal-toolbar-lbl{
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.goal-filter-select{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--panel-line);
+  border-radius: 11px;
+  color: var(--parchment);
+  font: 600 12.5px/1.3 var(--sans);
+  padding: 6px 10px;
+  min-height: 36px;
+  max-width: 240px;
+  outline: none;
+  color-scheme: dark;
+  cursor: pointer;
+}
+.goal-filter-select option{
+  background: var(--select-bg);
+  color: var(--parchment);
+}
+.goal-filter-clear{
+  background: rgba(var(--accent-rgb), 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  color: var(--accent-soft);
+  border-radius: 9px;
+  padding: 5px 10px;
+  min-height: 32px;
+  font: 600 11.5px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.goal-filter-clear:hover{
+  background: rgba(var(--accent-rgb), 0.24);
+  color: #fff;
+}
+.goal-filter-stat{
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.milestone-strip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.milestone-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding: 5px 10px;
+  min-height: 32px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--panel-line);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.milestone-chip.unlocked{
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: rgba(var(--accent-rgb), 0.56);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.18);
+}
+.milestone-chip.next{
+  border-color: rgba(var(--accent-rgb), 0.34);
+  color: var(--accent-soft);
+}
+.milestone-sub{
+  font-size: 10.5px;
+  opacity: 0.78;
 }
 
 /* ---- Ay kartları & Yuvarlak Yüzde Halkaları ---- */
@@ -472,26 +963,26 @@ h1{
 .month::before{
   content:'';
   position:absolute; top:0; left:14%; right:14%; height:1px;
-  background: linear-gradient(90deg, transparent, rgba(165,224,255,0.46), transparent);
+  background: linear-gradient(90deg, transparent, var(--rim-top), transparent);
   pointer-events:none;
   z-index:-1;
 }
 .month:hover{
-  border-color: rgba(125,211,252,0.38);
+  border-color: rgba(var(--accent-rgb), 0.42);
   box-shadow: 0 20px 48px rgba(2,8,20,0.58), inset 0 1px 0 rgba(255,255,255,0.28);
 }
 .month.is-current{
-  border-color: rgba(56,189,248,0.52);
-  box-shadow: 0 16px 42px rgba(4,16,38,0.62), 0 0 28px rgba(56,189,248,0.14), inset 0 1px 0 rgba(165,224,255,0.36);
+  border-color: rgba(var(--accent-rgb), 0.56);
+  box-shadow: 0 16px 42px rgba(4,16,38,0.62), 0 0 28px rgba(var(--accent-rgb), 0.16), inset 0 1px 0 rgba(255,255,255,0.32);
 }
 .month.is-current::before{
   left:6%; right:6%;
-  background: linear-gradient(90deg, transparent, rgba(56,189,248,0.85), rgba(139,124,246,0.55), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-bright), transparent);
 }
 .month.flash-focus{
-  border-color: rgba(125,211,252,0.92);
+  border-color: rgba(var(--accent-rgb), 0.92);
   transform: perspective(1100px) translate3d(0, -6px, 16px) scale(1.018);
-  box-shadow: 0 0 0 2px rgba(56,189,248,0.34), 0 24px 54px rgba(2,10,28,0.72), 0 0 36px rgba(56,189,248,0.22), inset 0 1px 0 rgba(255,255,255,0.36);
+  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.34), 0 24px 54px rgba(2,10,28,0.72), 0 0 36px rgba(var(--accent-rgb), 0.24), inset 0 1px 0 rgba(255,255,255,0.36);
 }
 .month h2{
   font-size: 14px;
@@ -522,7 +1013,7 @@ h1{
 .month-current-mark{
   font: 700 9.5px/1 var(--sans);
   letter-spacing: 0.7px;
-  color: #7dd3fc;
+  color: var(--accent-bright);
 }
 .month-subcount{
   font-family: var(--sans);
@@ -596,31 +1087,31 @@ h1{
   transition: background 0.15s, color 0.15s, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s;
 }
 .day:hover{
-  box-shadow: inset 0 0 0 1px rgba(125,211,252,0.75), 0 0 10px rgba(56,189,248,0.22);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.78), 0 0 10px rgba(var(--accent-rgb), 0.25);
   transform: scale(1.10);
   color: #fff;
 }
 .day.today{
-  box-shadow: inset 0 0 0 1.5px #38bdf8, 0 0 12px rgba(56,189,248,0.35);
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 12px rgba(var(--accent-rgb), 0.38);
   color: #fff;
   font-weight: 600;
 }
 .day.full{
-  background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+  background: var(--day-full-bg);
   color: transparent;
   font-weight: 600;
-  box-shadow: 0 2px 10px rgba(14,165,233,0.32);
+  box-shadow: var(--day-full-shadow);
 }
 .day.full::after{
   content: '✓';
   position: absolute;
   inset: 0;
-  color: #fff;
+  color: var(--day-full-check);
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 700;
 }
-.day.full.today{ box-shadow: inset 0 0 0 1.5px #bae6fd, 0 0 12px rgba(56,189,248,0.45); }
+.day.full.today{ box-shadow: inset 0 0 0 1.5px var(--accent-soft), 0 0 12px rgba(var(--accent-rgb), 0.48); }
 .day.rest{
   background: linear-gradient(135deg, rgba(139,124,246,0.72), rgba(99,102,241,0.58));
   color: transparent;
@@ -634,7 +1125,7 @@ h1{
   font-size: 12.5px;
   font-weight: 700;
 }
-.day.rest.today{ box-shadow: inset 0 0 0 1.5px #bae6fd; }
+.day.rest.today{ box-shadow: inset 0 0 0 1.5px var(--accent-soft); }
 .day.filler{ visibility: hidden; cursor: default; pointer-events: none; }
 
 /* ---- Modal ---- */
@@ -654,7 +1145,7 @@ h1{
 }
 .modal-overlay{
   position: fixed; inset:0;
-  background: rgba(4,9,20,0.60);
+  background: rgba(4,9,20,0.62);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   display:flex; align-items:center; justify-content:center;
@@ -663,18 +1154,285 @@ h1{
   animation: modalOverlayIn .2s ease;
 }
 .modal-box{
-  background: rgba(12, 23, 44, 0.86);
+  background: var(--modal-bg);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid rgba(162, 212, 255, 0.26);
+  border: 1px solid var(--glass-border);
   border-radius: 26px;
   width: min(390px, 100%);
-  max-height: 82vh;
+  max-height: 85vh;
   overflow-y: auto;
   padding: 18px 20px 22px;
-  box-shadow: 0 28px 76px rgba(0,0,0,0.66), inset 0 1px 0 rgba(255,255,255,0.24);
+  box-shadow: 0 28px 76px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.22);
   font-family: var(--sans);
   animation: modalPop3D .26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.analytics-modal-box{
+  width: min(960px, 100%);
+  padding: 22px 24px 26px;
+}
+.archive-modal-box{
+  width: min(760px, 100%);
+  padding: 22px 24px 26px;
+}
+.analytics-kpi-grid{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+@media (max-width: 720px){
+  .analytics-kpi-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.analytics-kpi{
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid var(--panel-line);
+}
+.analytics-kpi-lbl{
+  display:block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.analytics-kpi-val{
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-bright);
+  line-height: 1.2;
+}
+.analytics-kpi-sub{
+  display:block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.analytics-panel{
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--panel-line);
+  margin-bottom: 14px;
+}
+.analytics-panel-title{
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+.analytics-two-col{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 740px){
+  .analytics-two-col{ grid-template-columns: 1fr; }
+}
+.analytics-bar-list{
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+}
+.analytics-bar-row{
+  display:flex;
+  flex-direction:column;
+  gap: 5px;
+}
+.analytics-bar-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.analytics-bar-name{
+  color: var(--parchment);
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.analytics-bar-meta{
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.analytics-bar-track{
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.analytics-bar-fill{
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+}
+.weekday-bars{
+  display:grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  align-items:end;
+  height: 128px;
+  padding-top: 8px;
+}
+.weekday-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap: 5px;
+  height: 100%;
+}
+.weekday-pct{
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.weekday-track{
+  width: 100%;
+  max-width: 28px;
+  flex: 1;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  display:flex;
+  align-items:flex-end;
+  overflow: hidden;
+}
+.weekday-fill{
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent-deep));
+}
+.weekday-lbl{
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.weekday-col.best .weekday-pct,
+.weekday-col.best .weekday-lbl{
+  color: var(--accent-bright);
+}
+.mood-corr-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--panel-line);
+}
+.mood-corr-card{
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--panel-line);
+  text-align: center;
+}
+.mood-corr-lbl{ font-size: 12px; font-weight: 600; color: var(--parchment); }
+.mood-corr-pct{ font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent-bright); margin: 4px 0 2px; }
+.mood-corr-cnt{ font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.trend-svg{
+  width: 100%;
+  height: 160px;
+  display: block;
+}
+
+/* ---- Not & Mod Arşivi ---- */
+.archive-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.archive-search{
+  flex: 1;
+  min-width: 210px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--panel-line);
+  border-radius: 12px;
+  color: var(--parchment);
+  font: 13.5px/1.4 var(--sans);
+  padding: 8px 12px;
+  outline: none;
+}
+.archive-search:focus{ border-color: var(--gold); }
+.archive-mood-tabs{
+  display:inline-flex;
+  align-items:center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.archive-mood-tab{
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--panel-line);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font: 600 12px/1.2 var(--sans);
+  cursor: pointer;
+}
+.archive-mood-tab.active{
+  background: rgba(var(--accent-rgb), 0.20);
+  border-color: rgba(var(--accent-rgb), 0.60);
+  color: #fff;
+}
+.archive-list{
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+}
+.archive-card{
+  width: 100%;
+  text-align: left;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--panel-line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  color: var(--parchment);
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.archive-card:hover{
+  background: rgba(var(--accent-rgb), 0.10);
+  border-color: rgba(var(--accent-rgb), 0.45);
+}
+.archive-card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.archive-card-date{
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #fff;
+}
+.archive-card-meta{
+  font-size: 11.5px;
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+.archive-card-line{
+  font-size: 12.5px;
+  color: #dce6f4;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.archive-card-lbl{
+  color: var(--gold);
+  font-weight: 600;
 }
 .modal-head{
   display:flex; justify-content:space-between; align-items:center;
@@ -764,7 +1522,7 @@ h1{
   width:min(1040px, 100%);
   max-height: 90vh;
   padding:24px 26px 28px;
-  background: rgba(14,26,46,0.94);
+  background: var(--brief-bg);
 }
 .day-brief-body{
   display:grid;
@@ -950,7 +1708,7 @@ h1{
   z-index:250;
   pointer-events:none;
   width:min(260px, calc(100vw - 24px));
-  background:rgba(13,24,42,0.97);
+  background: var(--hover-card-bg);
   border:1px solid var(--glass-line);
   border-radius:16px;
   padding:12px 14px;
@@ -985,7 +1743,7 @@ h1{
 .routine-panel::before{
   content:'';
   position:absolute; top:0; left:10%; right:10%; height:1px;
-  background: linear-gradient(90deg, transparent, rgba(165,224,255,0.46), transparent);
+  background: linear-gradient(90deg, transparent, var(--rim-top), transparent);
   pointer-events:none;
   z-index:-1;
 }
@@ -1302,8 +2060,8 @@ h1{
   background:rgba(255,255,255,0.11);
 }
 .routine-scope-select option{
-  background:#122036;
-  color:#eef3fa;
+  background: var(--select-bg);
+  color: var(--parchment);
 }
 .routine-time-range{
   display:inline-flex;
@@ -1553,12 +2311,12 @@ h1{
 }
 @media (max-width: 900px){
   .glass{
-    background: rgba(12, 24, 46, 0.72);
+    background: var(--glass-mobile);
     -webkit-backdrop-filter: blur(8px) saturate(130%);
     backdrop-filter: blur(8px) saturate(130%);
   }
   .modal-box{
-    background: rgba(12, 24, 46, 0.94);
+    background: var(--brief-bg);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
   }
@@ -1582,8 +2340,15 @@ h1{
 <div class="wrap">
   <header>
     <div class="app-title-row">
-      <h1>2026 — Zincirini Kırma</h1>
-      <span class="app-subtitle">Günlük Hedef &amp; Aylık İlerleme Takibi</span>
+      <div class="title-block">
+        <h1>2026 — Zincirini Kırma</h1>
+        <span class="app-subtitle">Günlük Hedef &amp; Aylık İlerleme Takibi</span>
+      </div>
+      <div class="theme-switcher glass" id="themeSwitcher" role="group" aria-label="Renk paketi seçimi">
+        <button type="button" class="theme-btn active" data-theme-pack="blue" aria-pressed="true"><span class="theme-swatch blue" aria-hidden="true"></span>Mavi</button>
+        <button type="button" class="theme-btn" data-theme-pack="red" aria-pressed="false"><span class="theme-swatch red" aria-hidden="true"></span>Kırmızı</button>
+        <button type="button" class="theme-btn" data-theme-pack="gold" aria-pressed="false"><span class="theme-swatch gold" aria-hidden="true"></span>Altın Siyah</button>
+      </div>
     </div>
     <div class="topbar">
       <div class="stat glass tilt-3d enter-3d" style="--enter-i:0"><div class="num" id="streakBest">0</div><span class="lbl">EN UZUN ZİNCİR</span></div>
@@ -1591,32 +2356,51 @@ h1{
       <div class="stat glass tilt-3d enter-3d" style="--enter-i:2"><div class="num" id="halfDays">0</div><span class="lbl">YARIM GÜN</span></div>
       <div class="stat glass tilt-3d enter-3d" style="--enter-i:3"><div class="num" id="undoneDays">0</div><span class="lbl">YAPILMAMIŞ GÜN</span></div>
       <div class="stat glass rest-stat tilt-3d enter-3d" style="--enter-i:4"><div class="num" id="restCount">0</div><span class="lbl">DİNLENME GÜNÜ</span></div>
-      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:5" id="reminderBtn" title="Hatırlatıcı" aria-label="Hatırlatıcı">🔔</button>
-      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:6" id="backupBtn" title="Yedekle / Geri Yükle" aria-label="Yedekle / Geri Yükle">💾</button>
-      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:7" id="accountBtn" title="Hesap" aria-label="Hesap">👤</button>
-      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:8" id="goalsBtn" title="Hedefleri düzenle" aria-label="Hedefleri düzenle">⋮</button>
+      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:5" id="analyticsBtn" title="Analitik &amp; Grafikler" aria-label="Analitik ve Grafikler">📊</button>
+      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:6" id="archiveBtn" title="Mod &amp; Not Arşivi" aria-label="Mod ve Not Arşivi">📓</button>
+      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:7" id="reminderBtn" title="Hatırlatıcı" aria-label="Hatırlatıcı">🔔</button>
+      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:8" id="backupBtn" title="Yedekle / Geri Yükle" aria-label="Yedekle / Geri Yükle">💾</button>
+      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:9" id="accountBtn" title="Hesap" aria-label="Hesap">👤</button>
+      <button class="top-btn glass tilt-3d enter-3d" style="--enter-i:10" id="goalsBtn" title="Hedefleri düzenle" aria-label="Hedefleri düzenle">⋮</button>
     </div>
-    <section class="futures-summary glass tilt-3d enter-3d" style="--enter-i:9" id="monthlySummaryCard" aria-label="Aylık Başarı Özeti">
-      <div class="futures-summary-main">
-        <div class="futures-hero-ring" id="summaryRingMount"></div>
-        <div class="futures-summary-info">
-          <span class="futures-kicker" id="summaryMonthKicker">BU AYIN ORTALAMASI</span>
-          <div class="futures-title-row">
-            <span class="futures-month-title" id="summaryMonthTitle">KASIM 2026</span>
-            <span class="futures-status-text" id="summaryStatusText"></span>
+    <div class="cockpit-grid">
+      <section class="today-cockpit glass tilt-3d enter-3d" style="--enter-i:11" id="todayCockpitCard" aria-label="Bugün Canlı Odak">
+        <div class="today-cockpit-head">
+          <div class="today-head-left">
+            <div class="today-ring-wrap" id="todayRingMount"></div>
+            <div class="today-meta">
+              <span class="today-kicker">BUGÜN CANLI ODAK</span>
+              <span class="today-date-title" id="todayDateTitle">Bugün</span>
+              <span class="today-sub" id="todaySummarySub">Hedefler yükleniyor</span>
+            </div>
           </div>
-          <div class="futures-breakdown" id="summaryMonthBreakdown">Henüz hedefli gün verisi yok</div>
+          <button type="button" class="today-open-btn" id="todayOpenModalBtn">Gün Detayı</button>
         </div>
-      </div>
-      <div class="futures-strip">
-        <div class="futures-strip-head">
-          <span class="futures-strip-label">AYLIK BAŞARI ORANLARI (DİNLENME HARİÇ)</span>
-          <button type="button" class="futures-strip-reset" id="summaryResetMonthBtn" style="display:none;">Bu Aya Dön</button>
+        <div id="todayGoalsMount"></div>
+        <div class="today-routine-box" id="todayRoutineMount"></div>
+      </section>
+      <section class="futures-summary glass tilt-3d enter-3d" style="--enter-i:12" id="monthlySummaryCard" aria-label="Aylık Başarı Özeti">
+        <div class="futures-summary-main">
+          <div class="futures-hero-ring" id="summaryRingMount"></div>
+          <div class="futures-summary-info">
+            <span class="futures-kicker" id="summaryMonthKicker">BU AYIN ORTALAMASI</span>
+            <div class="futures-title-row">
+              <span class="futures-month-title" id="summaryMonthTitle">KASIM 2026</span>
+              <span class="futures-status-text" id="summaryStatusText"></span>
+            </div>
+            <div class="futures-breakdown" id="summaryMonthBreakdown">Henüz hedefli gün verisi yok</div>
+          </div>
         </div>
-        <div class="futures-mini-grid" id="summaryMonthStrip"></div>
-      </div>
-    </section>
-    <section class="routine-panel glass tilt-3d enter-3d" style="--enter-i:10" id="routinePanel" aria-label="Günlük Rutin">
+        <div class="futures-strip">
+          <div class="futures-strip-head">
+            <span class="futures-strip-label">AYLIK BAŞARI ORANLARI (DİNLENME HARİÇ)</span>
+            <button type="button" class="futures-strip-reset" id="summaryResetMonthBtn" style="display:none;">Bu Aya Dön</button>
+          </div>
+          <div class="futures-mini-grid" id="summaryMonthStrip"></div>
+        </div>
+      </section>
+    </div>
+    <section class="routine-panel glass tilt-3d enter-3d" style="--enter-i:13" id="routinePanel" aria-label="Günlük Rutin">
       <div class="routine-bar">
         <div class="routine-bar-left">
           <span class="routine-title">GÜNLÜK RUTİN</span>
@@ -1656,6 +2440,17 @@ h1{
         <div id="routineListWrap"></div>
       </div>
     </section>
+    <section class="cal-toolbar glass tilt-3d enter-3d" style="--enter-i:14" id="calendarToolbar" aria-label="Takvim Filtresi ve Seri Rozetleri">
+      <div class="goal-filter-wrap">
+        <span class="cal-toolbar-lbl">HEDEF FİLTRESİ</span>
+        <select class="goal-filter-select" id="goalFilterSelect" aria-label="Takvim hedef filtresi">
+          <option value="all">Tüm Hedefler (Genel)</option>
+        </select>
+        <button type="button" class="goal-filter-clear" id="goalFilterClearBtn" style="display:none;">Tümünü Göster</button>
+        <span class="goal-filter-stat" id="goalFilterStat"></span>
+      </div>
+      <div class="milestone-strip" id="milestoneStrip" aria-label="Seri rozetleri"></div>
+    </section>
   </header>
   <div class="grid" id="grid"></div>
 </div>
@@ -1684,6 +2479,8 @@ const MIN_ROUTINE_WEEK_KEY = 'min-routine-week-2026';
 const ROUTINE_OVERRIDES_KEY = 'routine-overrides-2026';
 const DAY_ROUTINE_MODE_KEY = 'day-routine-mode-2026';
 const ROUTINE_UPDATED_KEY = 'routine-updated-2026';
+const THEME_KEY = 'theme-pack-2026';
+const VALID_THEMES = ['blue', 'red', 'gold'];
 
 let goals = [];
 let completions = {};
@@ -1695,6 +2492,8 @@ let minRoutineByDay = createEmptyRoutineWeek();
 let routineOverrides = {};
 let dayRoutineModes = {};
 let routineUpdatedAt = 0;
+let themePack = 'blue';
+let activeGoalFilter = 'all';
 let hasRemoteSyncCompleted = false;
 let activeDayRoutineRefresh = null;
 let reminder = { enabled:false, time:'20:00', lastNotifiedDate:null };
@@ -1816,6 +2615,11 @@ function loadState(){
   }
   try{ const r = localStorage.getItem(REMINDER_KEY); if(r) reminder = JSON.parse(r); }
   catch(e){}
+  try{
+    const tp = localStorage.getItem(THEME_KEY);
+    if(tp && VALID_THEMES.includes(tp)) themePack = tp;
+  }catch(e){}
+  applyThemePackDOM(themePack);
 }
 
 let lastCloudSyncAt = null;
@@ -1835,7 +2639,7 @@ function formatCloudErrorMessage(err){
 function pushToCloud(){
   if(cloudEnabled && currentUser && typeof firebase !== 'undefined'){
     try{
-      const raw = { goals, completions, reminder, restDays, skipDays, journals };
+      const raw = { goals, completions, reminder, restDays, skipDays, journals, themePack };
       const includeRoutines = hasRemoteSyncCompleted || routineUpdatedAt > 0 || countRoutineWeekItems(routineByDay) > 0 || countRoutineWeekItems(minRoutineByDay) > 0 || Object.keys(routineOverrides).length > 0 || Object.keys(dayRoutineModes).length > 0;
       if(includeRoutines){
         raw.routineByDay = routineByDay;
@@ -1864,6 +2668,30 @@ function saveCompletions(){ try{ localStorage.setItem(COMPLETIONS_KEY, JSON.stri
 function saveReminder(){ try{ localStorage.setItem(REMINDER_KEY, JSON.stringify(reminder)); }catch(e){} pushToCloud(); }
 function saveSkip(){ try{ localStorage.setItem(SKIP_KEY, JSON.stringify(skipDays)); }catch(e){} pushToCloud(); }
 function saveRest(){ try{ localStorage.setItem(REST_KEY, JSON.stringify(restDays)); }catch(e){} pushToCloud(); }
+function applyThemePackDOM(pack){
+  const safe = VALID_THEMES.includes(pack) ? pack : 'blue';
+  themePack = safe;
+  document.documentElement.setAttribute('data-theme', safe);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if(metaTheme){
+    metaTheme.setAttribute('content', safe === 'red' ? '#120509' : (safe === 'gold' ? '#050506' : '#0b1424'));
+  }
+  document.querySelectorAll('#themeSwitcher .theme-btn').forEach(btn => {
+    const isAct = btn.getAttribute('data-theme-pack') === safe;
+    btn.classList.toggle('active', isAct);
+    btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+  });
+}
+function setThemePack(pack, syncCloud = true){
+  applyThemePackDOM(pack);
+  try{ localStorage.setItem(THEME_KEY, themePack); }catch(e){}
+  if(typeof renderGrid === 'function'){
+    renderGrid();
+    renderStats();
+    renderTodayCockpit();
+  }
+  if(syncCloud) pushToCloud();
+}
 let journalCloudTimer = null;
 function saveJournals(immediateCloud = true){
   try{ localStorage.setItem(JOURNAL_KEY, JSON.stringify(journals)); }catch(e){}
@@ -1880,6 +2708,7 @@ function saveRoutine(immediateCloud = true){
   touchRoutineUpdatedAt();
   try{ localStorage.setItem(ROUTINE_WEEK_KEY, JSON.stringify(routineByDay)); }catch(e){}
   try{ localStorage.setItem(MIN_ROUTINE_WEEK_KEY, JSON.stringify(minRoutineByDay)); }catch(e){}
+  if(typeof renderTodayCockpit === 'function') renderTodayCockpit();
   if(immediateCloud){
     if(routineCloudTimer){ clearTimeout(routineCloudTimer); routineCloudTimer = null; }
     pushToCloud();
@@ -1892,6 +2721,7 @@ let overrideCloudTimer = null;
 function saveRoutineOverrides(immediateCloud = true){
   touchRoutineUpdatedAt();
   try{ localStorage.setItem(ROUTINE_OVERRIDES_KEY, JSON.stringify(routineOverrides)); }catch(e){}
+  if(typeof renderTodayCockpit === 'function') renderTodayCockpit();
   if(immediateCloud){
     if(overrideCloudTimer){ clearTimeout(overrideCloudTimer); overrideCloudTimer = null; }
     pushToCloud();
@@ -1903,6 +2733,7 @@ function saveRoutineOverrides(immediateCloud = true){
 function saveDayRoutineModes(immediateCloud = true){
   touchRoutineUpdatedAt();
   try{ localStorage.setItem(DAY_ROUTINE_MODE_KEY, JSON.stringify(dayRoutineModes)); }catch(e){}
+  if(typeof renderTodayCockpit === 'function') renderTodayCockpit();
   if(immediateCloud){
     pushToCloud();
   }
@@ -1998,6 +2829,16 @@ function dayInfo(dateStr){
   const doneCount = applicable.filter(g => done.has(g.id)).length;
   return { percent: Math.round((doneCount / applicable.length) * 100), hasGoals: true };
 }
+function dayInfoForFilter(dateStr, filterId = activeGoalFilter){
+  if(!filterId || filterId === 'all') return dayInfo(dateStr);
+  const g = goals.find(item => item.id === filterId);
+  if(!g || !g.name || g.name.trim() === '') return dayInfo(dateStr);
+  const wd = weekdayIndex(dateStr);
+  const skipped = skipDays[dateStr] || [];
+  if(!g.days.includes(wd) || skipped.includes(g.id)) return { percent: 0, hasGoals: false };
+  const done = (completions[dateStr] || []).includes(g.id);
+  return { percent: done ? 100 : 0, hasGoals: true };
+}
 function dayPercent(dateStr){ return dayInfo(dateStr).percent; }
 
 function toggleGoalCompletion(dateStr, goalId, checked){
@@ -2009,6 +2850,7 @@ function toggleGoalCompletion(dateStr, goalId, checked){
   saveCompletions();
   renderGrid();
   renderStats();
+  renderTodayCockpit();
 }
 
 function toggleSkip(dateStr, goalId, on){
@@ -2020,6 +2862,7 @@ function toggleSkip(dateStr, goalId, on){
   saveSkip();
   renderGrid();
   renderStats();
+  renderTodayCockpit();
 }
 
 function setRestDay(dateStr, on){
@@ -2027,6 +2870,7 @@ function setRestDay(dateStr, on){
   saveRest();
   renderGrid();
   renderStats();
+  renderTodayCockpit();
 }
 
 // ---------- Modal sistemi ----------
@@ -3283,8 +4127,10 @@ function openGoalsModal(){
       input.addEventListener('input', () => {
         g.name = input.value;
         saveGoals();
+        renderGoalFilterOptions();
         renderGrid();
         renderStats();
+        renderTodayCockpit();
       });
       const toggles = document.createElement('div');
       toggles.className = 'day-toggles';
@@ -3300,6 +4146,7 @@ function openGoalsModal(){
           btn.classList.toggle('active');
           renderGrid();
           renderStats();
+          renderTodayCockpit();
         });
         toggles.appendChild(btn);
       });
@@ -3359,7 +4206,7 @@ function openReminderModal(){
 
 // ---------- Yedekleme (dışa aktar / içe aktar) ----------
 function exportBackup(){
-  const data = { goals, completions, reminder, restDays, skipDays, journals, routineByDay, minRoutineByDay, routineOverrides, dayRoutineModes, exportedAt: new Date().toISOString() };
+  const data = { goals, completions, reminder, restDays, skipDays, journals, routineByDay, minRoutineByDay, routineOverrides, dayRoutineModes, themePack, exportedAt: new Date().toISOString() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -3394,9 +4241,15 @@ function importBackupFile(file){
       if(data.dayRoutineModes && typeof data.dayRoutineModes === 'object'){
         dayRoutineModes = normalizeDayRoutineModes(data.dayRoutineModes);
       }
+      if(typeof data.themePack === 'string' && VALID_THEMES.includes(data.themePack)){
+        applyThemePackDOM(data.themePack);
+        try{ localStorage.setItem(THEME_KEY, themePack); }catch(e){}
+      }
       saveGoals(); saveCompletions(); saveReminder(); saveRest(); saveSkip(); saveJournals(); saveRoutine(); saveRoutineOverrides(); saveDayRoutineModes();
+      renderGoalFilterOptions();
       renderRoutineEditor();
       renderGrid(); renderStats();
+      renderTodayCockpit();
       alert('Yedek geri yüklendi.');
     }catch(e){
       alert('Dosya okunamadı, geçerli bir yedek dosyası seç.');
@@ -3509,6 +4362,11 @@ function applyRemoteData(data, fromCache = false){
     }
   }
 
+  if(typeof data.themePack === 'string' && VALID_THEMES.includes(data.themePack)){
+    applyThemePackDOM(data.themePack);
+    try{ localStorage.setItem(THEME_KEY, themePack); }catch(e){}
+  }
+
   try{ localStorage.setItem(GOALS_KEY, JSON.stringify(goals)); }catch(e){}
   try{ localStorage.setItem(COMPLETIONS_KEY, JSON.stringify(completions)); }catch(e){}
   try{ localStorage.setItem(REMINDER_KEY, JSON.stringify(reminder)); }catch(e){}
@@ -3520,9 +4378,11 @@ function applyRemoteData(data, fromCache = false){
   try{ localStorage.setItem(ROUTINE_OVERRIDES_KEY, JSON.stringify(routineOverrides)); }catch(e){}
   try{ localStorage.setItem(DAY_ROUTINE_MODE_KEY, JSON.stringify(dayRoutineModes)); }catch(e){}
   try{ localStorage.setItem(ROUTINE_UPDATED_KEY, String(routineUpdatedAt)); }catch(e){}
+  renderGoalFilterOptions();
   renderRoutineEditor();
   renderGrid();
   renderStats();
+  renderTodayCockpit();
   if(typeof activeDayRoutineRefresh === 'function') activeDayRoutineRefresh();
 
   if(!fromCache){
@@ -3721,10 +4581,19 @@ function openAccountModal(){
   });
 }
 
+document.getElementById('analyticsBtn').addEventListener('click', openAnalyticsModal);
+document.getElementById('archiveBtn').addEventListener('click', openJournalArchiveModal);
 document.getElementById('goalsBtn').addEventListener('click', openGoalsModal);
 document.getElementById('reminderBtn').addEventListener('click', openReminderModal);
 document.getElementById('backupBtn').addEventListener('click', openBackupModal);
 document.getElementById('accountBtn').addEventListener('click', openAccountModal);
+document.getElementById('todayOpenModalBtn').addEventListener('click', () => openDayModal(todayStr));
+document.querySelectorAll('#themeSwitcher .theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pack = btn.getAttribute('data-theme-pack');
+    if(pack) setThemePack(pack, true);
+  });
+});
 
 // ---------- Takvim (CSS Grid, 7 sütun) ----------
 let dayHoverCard = null;
@@ -3799,7 +4668,7 @@ const currentMonthIndex = (todayDateParts[0] === YEAR && todayDateParts[1] >= 1 
 let selectedSummaryMonth = currentMonthIndex;
 let ringGradCounter = 0;
 
-function calcMonthProgress(m){
+function calcMonthProgress(m, filterId = activeGoalFilter){
   const daysInMonth = new Date(YEAR, m + 1, 0).getDate();
   let sumPercent = 0;
   let activeGoalDays = 0;
@@ -3812,7 +4681,7 @@ function calcMonthProgress(m){
       restCount++;
       continue;
     }
-    const info = dayInfo(ds);
+    const info = dayInfoForFilter(ds, filterId);
     if(info.hasGoals){
       sumPercent += info.percent;
       activeGoalDays++;
@@ -3834,7 +4703,25 @@ function calcMonthProgress(m){
 
 function getProgressPalette(pct, hasData = true){
   if(!hasData || pct <= 0){
-    return { start: '#475569', end: '#64748b', bar: 'rgba(148,163,184,0.35)', text: '#93a7c2', status: hasData ? 'Başlangıç bekleniyor' : 'Hedef tanımlı değil' };
+    return { start: '#475569', end: '#64748b', bar: 'rgba(148,163,184,0.35)', text: 'var(--muted)', status: hasData ? 'Başlangıç bekleniyor' : 'Hedef tanımlı değil' };
+  }
+  if(themePack === 'red'){
+    if(pct < 50){
+      return { start: '#fb923c', end: '#fbbf24', bar: 'linear-gradient(90deg, #fb923c, #fbbf24)', text: '#fed7aa', status: 'Tempo kazanılıyor' };
+    }
+    if(pct < 100){
+      return { start: '#fb7185', end: '#f43f5e', bar: 'linear-gradient(90deg, #fb7185, #e11d48)', text: '#fecdd3', status: 'Güçlü ilerleme' };
+    }
+    return { start: '#34d399', end: '#fb7185', bar: 'linear-gradient(90deg, #34d399, #f43f5e)', text: '#6ee7b7', status: 'Mükemmel ay' };
+  }
+  if(themePack === 'gold'){
+    if(pct < 50){
+      return { start: '#fb7185', end: '#f59e0b', bar: 'linear-gradient(90deg, #fb7185, #f59e0b)', text: '#fde68a', status: 'Tempo kazanılıyor' };
+    }
+    if(pct < 100){
+      return { start: '#fde68a', end: '#f59e0b', bar: 'linear-gradient(90deg, #fde68a, #d97706)', text: '#fef3c7', status: 'Güçlü ilerleme' };
+    }
+    return { start: '#fde68a', end: '#34d399', bar: 'linear-gradient(90deg, #fde68a, #34d399)', text: '#fef08a', status: 'Mükemmel ay' };
   }
   if(pct < 50){
     return { start: '#fb7185', end: '#fbbf24', bar: 'linear-gradient(90deg, #fb7185, #fbbf24)', text: '#fde68a', status: 'Tempo kazanılıyor' };
@@ -3845,11 +4732,19 @@ function getProgressPalette(pct, hasData = true){
   return { start: '#34d399', end: '#38bdf8', bar: 'linear-gradient(90deg, #34d399, #38bdf8)', text: '#6ee7b7', status: 'Mükemmel ay' };
 }
 
+function getPartialDayColor(pct){
+  if(pct < 50) return '#fb7185';
+  if(themePack === 'red') return '#fb7185';
+  if(themePack === 'gold') return '#f5c451';
+  return '#38bdf8';
+}
+
 function buildRingElement(pct, size = 44, strokeWidth = 4, hasData = true){
   const wrap = document.createElement('div');
-  wrap.className = (size >= 64 ? 'futures-hero-ring' : 'month-ring-wrap') + (!hasData || pct === 0 ? ' empty' : '');
+  const sizeClass = size >= 64 ? 'futures-hero-ring' : (size >= 52 ? 'today-ring-wrap' : 'month-ring-wrap');
+  wrap.className = sizeClass + (!hasData || pct === 0 ? ' empty' : '');
 
-  const vb = size >= 64 ? 80 : 44;
+  const vb = size >= 64 ? 80 : (size >= 52 ? 56 : 44);
   const center = vb / 2;
   const r = center - strokeWidth - 1;
   const circ = 2 * Math.PI * r;
@@ -3919,12 +4814,12 @@ function renderGrid(){
     let startCol = first.getDay();
     startCol = (startCol === 0) ? 6 : startCol - 1;
 
-    const mp = calcMonthProgress(m);
+    const mp = calcMonthProgress(m, activeGoalFilter);
     const monthDiv = document.createElement('div');
     monthDiv.id = 'month-card-' + m;
     monthDiv.className = 'month glass tilt-3d' + (m === currentMonthIndex ? ' is-current' : '') + (isInitialEnterPhase ? ' enter-3d' : '');
     if(isInitialEnterPhase){
-      monthDiv.style.setProperty('--enter-i', String(11 + m));
+      monthDiv.style.setProperty('--enter-i', String(15 + m));
     }
 
     const h2 = document.createElement('h2');
@@ -3974,20 +4869,19 @@ function renderGrid(){
     for(let d=1; d<=daysInMonth; d++){
       const dateStr = `${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
       const div = document.createElement('div');
-      const percent = dayPercent(dateStr);
+      const percent = dayInfoForFilter(dateStr, activeGoalFilter).percent;
       const isRest = !!restDays[dateStr];
 
       div.className = 'day' + (isRest ? ' rest' : (percent === 100 ? ' full' : ''));
       if(!isRest && percent > 0 && percent < 100){
         const deg = percent * 3.6;
-        const color = percent < 50 ? '#fb7185' : '#38bdf8';
+        const color = getPartialDayColor(percent);
         div.style.background = `conic-gradient(${color} 0deg ${deg}deg, rgba(148,197,255,0.12) ${deg}deg 360deg)`;
       }
       div.title = isRest ? 'Dinlenme günü' : ((percent > 0 && percent < 100) ? (percent + '%') : '');
 
       div.textContent = d;
       if(dateStr === todayStr) div.classList.add('today');
-      // Her iki olay da çalışsın: tek tık ve sağ tık
       div.addEventListener('click', (e) => {
         if(e.target === div || e.target.tagName === 'DIV') openDayModal(dateStr);
       });
@@ -4001,9 +4895,8 @@ function renderGrid(){
   }
 }
 
-// ---------- İstatistikler ----------
-// Dinlenme günleri zinciri bozmaz; yarım / yapılmamış gün olarak da sayılmaz.
-function calcStreaks(){
+// ---------- İstatistikler & Tek Hedef Filtresi ----------
+function calcStreaks(filterId = activeGoalFilter){
   let total = 0, halfCount = 0, undoneCount = 0, restCount = 0;
   let best = 0, run = 0;
   for(let m=0;m<12;m++){
@@ -4011,7 +4904,7 @@ function calcStreaks(){
     for(let d=1; d<=daysInMonth; d++){
       const ds = `${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
       if(restDays[ds]){ restCount++; continue; }
-      const info = dayInfo(ds);
+      const info = dayInfoForFilter(ds, filterId);
       if(info.percent === 100){
         total++; run++;
         if(run > best) best = run;
@@ -4030,11 +4923,108 @@ function calcStreaks(){
   for(let i=0; i<366; i++){
     const ds = getLocalDateStr(cursor);
     if(restDays[ds]){ /* dinlenme günü: seriyi bozmaz */ }
-    else if(dayInfo(ds).percent === 100){ c++; }
+    else if(dayInfoForFilter(ds, filterId).percent === 100){ c++; }
     else { break; }
     cursor.setDate(cursor.getDate()-1);
   }
   return { best, current: c, total, half: halfCount, undone: undoneCount, rest: restCount };
+}
+
+function renderGoalFilterOptions(){
+  const sel = document.getElementById('goalFilterSelect');
+  if(!sel) return;
+  const named = goals.filter(g => g.name && g.name.trim() !== '');
+  if(activeGoalFilter !== 'all' && !named.some(g => g.id === activeGoalFilter)){
+    activeGoalFilter = 'all';
+  }
+  sel.innerHTML = '';
+  const allOpt = document.createElement('option');
+  allOpt.value = 'all';
+  allOpt.textContent = 'Tüm Hedefler (Genel)';
+  sel.appendChild(allOpt);
+  named.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g.id;
+    opt.textContent = g.name.trim();
+    sel.appendChild(opt);
+  });
+  sel.value = activeGoalFilter;
+}
+
+const goalFilterSelectEl = document.getElementById('goalFilterSelect');
+const goalFilterClearEl = document.getElementById('goalFilterClearBtn');
+if(goalFilterSelectEl){
+  goalFilterSelectEl.addEventListener('change', () => {
+    activeGoalFilter = goalFilterSelectEl.value || 'all';
+    renderGrid();
+    renderStats();
+  });
+}
+if(goalFilterClearEl){
+  goalFilterClearEl.addEventListener('click', () => {
+    activeGoalFilter = 'all';
+    if(goalFilterSelectEl) goalFilterSelectEl.value = 'all';
+    renderGrid();
+    renderStats();
+  });
+}
+
+function renderMilestoneStrip(streakInfo){
+  const strip = document.getElementById('milestoneStrip');
+  const clearBtn = document.getElementById('goalFilterClearBtn');
+  const statEl = document.getElementById('goalFilterStat');
+  if(clearBtn){
+    clearBtn.style.display = activeGoalFilter !== 'all' ? '' : 'none';
+  }
+  if(statEl){
+    if(activeGoalFilter === 'all'){
+      statEl.textContent = `Aktif seri: ${streakInfo.current} gün`;
+    } else {
+      const g = goals.find(x => x.id === activeGoalFilter);
+      const label = g ? g.name.trim() : 'Hedef';
+      statEl.textContent = `${label} · Seri: ${streakInfo.current} gün · Tam: ${streakInfo.total}`;
+    }
+  }
+  if(!strip) return;
+  strip.innerHTML = '';
+  const milestones = [
+    { days: 7, icon: '✦', title: '7 Gün Kıvılcımı' },
+    { days: 14, icon: '◈', title: '14 Gün Ritmi' },
+    { days: 30, icon: '★', title: '30 Gün Ustası' },
+    { days: 60, icon: '❖', title: '60 Gün Çeliği' },
+    { days: 100, icon: '♛', title: '100 Gün Efsanesi' },
+    { days: 365, icon: '✧', title: '365 Gün Şampiyonu' }
+  ];
+  let foundNext = false;
+  milestones.forEach(ms => {
+    const chip = document.createElement('div');
+    const unlocked = streakInfo.best >= ms.days;
+    const isNext = !unlocked && !foundNext;
+    if(isNext) foundNext = true;
+    chip.className = 'milestone-chip' + (unlocked ? ' unlocked' : (isNext ? ' next' : ''));
+    chip.title = unlocked
+      ? `${ms.title} — Kazanıldı (En uzun seri: ${streakInfo.best} gün)`
+      : `${ms.title} — Kalan: ${Math.max(0, ms.days - streakInfo.best)} gün`;
+
+    const ico = document.createElement('span');
+    ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = ms.icon;
+    const txt = document.createElement('span');
+    txt.textContent = `${ms.days}g`;
+    chip.append(ico, txt);
+    if(unlocked){
+      const ok = document.createElement('span');
+      ok.className = 'milestone-sub';
+      ok.textContent = '✓';
+      chip.appendChild(ok);
+    } else if(isNext){
+      const rem = document.createElement('span');
+      rem.className = 'milestone-sub';
+      rem.textContent = `${streakInfo.best}/${ms.days}`;
+      chip.appendChild(rem);
+    }
+    strip.appendChild(chip);
+  });
 }
 
 function renderMonthlySummary(streakInfo){
@@ -4047,16 +5037,18 @@ function renderMonthlySummary(streakInfo){
   const resetBtn = document.getElementById('summaryResetMonthBtn');
   if(!ringMount || !stripEl) return;
 
-  const mp = calcMonthProgress(selectedSummaryMonth);
+  const mp = calcMonthProgress(selectedSummaryMonth, activeGoalFilter);
   const pal = getProgressPalette(mp.avgPercent, mp.activeGoalDays > 0);
 
   const heroRing = buildRingElement(mp.avgPercent, 78, 6.2, mp.activeGoalDays > 0);
   ringMount.replaceWith(heroRing);
   heroRing.id = 'summaryRingMount';
 
+  const filteredGoal = activeGoalFilter !== 'all' ? goals.find(x => x.id === activeGoalFilter) : null;
+  const scopePrefix = (filteredGoal && filteredGoal.name.trim()) ? `${filteredGoal.name.trim().toUpperCase()} · ` : '';
   kickerEl.textContent = selectedSummaryMonth === currentMonthIndex
-    ? `BU AYIN ORTALAMASI · AKTİF SERİ ${streakInfo.current} GÜN`
-    : `SEÇİLİ AY ORTALAMASI · AKTİF SERİ ${streakInfo.current} GÜN`;
+    ? `${scopePrefix}BU AYIN ORTALAMASI · AKTİF SERİ ${streakInfo.current} GÜN`
+    : `${scopePrefix}SEÇİLİ AY ORTALAMASI · AKTİF SERİ ${streakInfo.current} GÜN`;
   titleEl.textContent = `${monthNames[selectedSummaryMonth]} ${YEAR}`;
   statusEl.textContent = pal.status;
   statusEl.style.color = pal.text;
@@ -4079,7 +5071,7 @@ function renderMonthlySummary(streakInfo){
 
   stripEl.innerHTML = '';
   for(let m = 0; m < 12; m++){
-    const mData = calcMonthProgress(m);
+    const mData = calcMonthProgress(m, activeGoalFilter);
     const mPal = getProgressPalette(mData.avgPercent, mData.activeGoalDays > 0);
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -4138,13 +5130,596 @@ function renderMonthlySummary(streakInfo){
 }
 
 function renderStats(){
-  const s = calcStreaks();
+  const s = calcStreaks(activeGoalFilter);
   document.getElementById('streakBest').textContent = s.best;
   document.getElementById('totalDays').textContent = s.total;
   document.getElementById('halfDays').textContent = s.half;
   document.getElementById('undoneDays').textContent = s.undone;
   document.getElementById('restCount').textContent = s.rest;
   renderMonthlySummary(s);
+  renderMilestoneStrip(s);
+}
+
+// ---------- Bugün Canlı Odak Kokpiti ----------
+function isRoutineNow(item, nowMin){
+  const s = getRoutineStart(item);
+  const e = getRoutineEnd(item);
+  if(!s) return false;
+  const [sh, sm] = s.split(':').map(Number);
+  if(Number.isNaN(sh) || Number.isNaN(sm)) return false;
+  const startMin = sh * 60 + sm;
+  if(e){
+    const [eh, em] = e.split(':').map(Number);
+    if(!Number.isNaN(eh) && !Number.isNaN(em)){
+      const endMin = eh * 60 + em;
+      return nowMin >= startMin && nowMin < endMin;
+    }
+  }
+  return nowMin >= startMin && nowMin < startMin + 60;
+}
+
+function renderTodayCockpit(){
+  const ringMount = document.getElementById('todayRingMount');
+  const titleEl = document.getElementById('todayDateTitle');
+  const subEl = document.getElementById('todaySummarySub');
+  const goalsMount = document.getElementById('todayGoalsMount');
+  const routineMount = document.getElementById('todayRoutineMount');
+  if(!ringMount || !goalsMount || !routineMount) return;
+
+  const wd = weekdayIndex(todayStr);
+  const [ty, tm, td] = todayStr.split('-').map(Number);
+  const monthLabel = monthNames[(tm - 1)] || '';
+  const niceMonth = monthLabel.charAt(0) + monthLabel.slice(1).toLocaleLowerCase('tr-TR');
+  titleEl.textContent = `${td} ${niceMonth} · ${fullDayNames[wd]}`;
+
+  const skipped = skipDays[todayStr] || [];
+  const applicable = goals.filter(g => g.name.trim() !== '' && g.days.includes(wd) && !skipped.includes(g.id));
+  const doneSet = new Set(completions[todayStr] || []);
+  const doneCount = applicable.filter(g => doneSet.has(g.id)).length;
+  const isRest = !!restDays[todayStr];
+  const info = dayInfo(todayStr);
+
+  const ringEl = buildRingElement(info.percent, 56, 4.6, info.hasGoals);
+  ringMount.replaceWith(ringEl);
+  ringEl.id = 'todayRingMount';
+
+  if(isRest){
+    subEl.textContent = 'Dinlenme günü aktif · Zincir korunuyor';
+  } else if(!info.hasGoals){
+    subEl.textContent = 'Bugün için tanımlı hedef yok';
+  } else {
+    subEl.textContent = `${doneCount}/${applicable.length} hedef tamamlandı`;
+  }
+
+  goalsMount.innerHTML = '';
+  if(isRest){
+    const banner = document.createElement('div');
+    banner.className = 'today-rest-banner';
+    banner.textContent = '☾ Bugün dinlenme günü olarak işaretli · Seri bozulmaz';
+    goalsMount.appendChild(banner);
+  } else if(applicable.length === 0){
+    const emptyBox = document.createElement('div');
+    emptyBox.className = 'today-empty-box';
+    const msg = document.createElement('span');
+    msg.textContent = 'Bugün için henüz hedef seçilmedi.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'today-open-btn';
+    btn.textContent = 'Hedef Ekle';
+    btn.addEventListener('click', openGoalsModal);
+    emptyBox.append(msg, btn);
+    goalsMount.appendChild(emptyBox);
+  } else {
+    const list = document.createElement('div');
+    list.className = 'today-goals-list';
+    applicable.forEach(g => {
+      const label = document.createElement('label');
+      const isDone = doneSet.has(g.id);
+      label.className = 'today-goal-chip' + (isDone ? ' done' : '');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = isDone;
+      cb.addEventListener('change', () => toggleGoalCompletion(todayStr, g.id, cb.checked));
+      const sp = document.createElement('span');
+      sp.textContent = g.name.trim();
+      sp.title = g.name.trim();
+      label.append(cb, sp);
+      list.appendChild(label);
+    });
+    goalsMount.appendChild(list);
+  }
+
+  routineMount.innerHTML = '';
+  const rData = getRoutineForDate(todayStr);
+  const rHead = document.createElement('div');
+  rHead.className = 'today-routine-head';
+  const rTitle = document.createElement('span');
+  rTitle.textContent = 'BUGÜNÜN RUTİN PLANI';
+  const rMode = document.createElement('span');
+  rMode.className = 'today-routine-mode-lbl';
+  rMode.textContent = rData.isCustom ? 'Özel Plan' : (rData.mode === 'minimum' ? 'Minimum Rutin' : 'Normal Rutin');
+  rHead.append(rTitle, rMode);
+  routineMount.appendChild(rHead);
+
+  if(rData.items.length === 0){
+    const rEmpty = document.createElement('div');
+    rEmpty.className = 'today-empty-box';
+    const rMsg = document.createElement('span');
+    rMsg.textContent = 'Bugün için rutin saat planı henüz boş.';
+    const rBtn = document.createElement('button');
+    rBtn.type = 'button';
+    rBtn.className = 'today-open-btn';
+    rBtn.textContent = 'Rutin Oluştur';
+    rBtn.addEventListener('click', () => openMainRoutineEditor(true, wd, rData.mode));
+    rEmpty.append(rMsg, rBtn);
+    routineMount.appendChild(rEmpty);
+  } else {
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const planEl = document.createElement('div');
+    planEl.className = 'today-routine-plan';
+    rData.items.forEach(item => {
+      const activeNow = isRoutineNow(item, nowMin);
+      const row = document.createElement('div');
+      row.className = 'today-routine-line' + (activeNow ? ' is-now' : '');
+      const t = document.createElement('span');
+      t.className = 'today-routine-time';
+      t.textContent = formatRoutineTime(item);
+      const task = document.createElement('span');
+      task.className = 'today-routine-task';
+      task.textContent = item.task;
+      task.title = item.task;
+      const tag = document.createElement('span');
+      tag.className = 'today-routine-now-tag';
+      tag.textContent = activeNow ? 'ŞİMDİ' : '';
+      row.append(t, task, tag);
+      planEl.appendChild(row);
+    });
+    routineMount.appendChild(planEl);
+  }
+}
+
+// ---------- Analitik & Grafikler Penceresi ----------
+function openAnalyticsModal(){
+  openModal('Analitik & Performans', (body) => {
+    const activeGoals = goals.filter(g => g.name && g.name.trim() !== '');
+    const monthData = [];
+    for(let m = 0; m < 12; m++){
+      monthData.push(calcMonthProgress(m, 'all'));
+    }
+    const activeMonths = monthData.filter(x => x.activeGoalDays > 0);
+    const yearAvg = activeMonths.length
+      ? Math.round(activeMonths.reduce((a, b) => a + b.avgPercent, 0) / activeMonths.length)
+      : 0;
+
+    // Haftanın günleri performansı & Mod korelasyonu (bugüne kadar)
+    const wdSums = [0,0,0,0,0,0,0];
+    const wdCounts = [0,0,0,0,0,0,0];
+    const moodStats = {
+      good: { label: '😊 İyi', sum: 0, days: 0, totalEntries: 0 },
+      mid:  { label: '😐 Orta', sum: 0, days: 0, totalEntries: 0 },
+      bad:  { label: '😔 Kötü', sum: 0, days: 0, totalEntries: 0 }
+    };
+    for(let m = 0; m < 12; m++){
+      const dim = new Date(YEAR, m + 1, 0).getDate();
+      for(let d = 1; d <= dim; d++){
+        const ds = `${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        if(ds > todayStr) continue;
+        const j = journals[ds];
+        const info = dayInfo(ds);
+        if(j && j.mood && moodStats[j.mood]){
+          moodStats[j.mood].totalEntries++;
+          if(!restDays[ds] && info.hasGoals){
+            moodStats[j.mood].sum += info.percent;
+            moodStats[j.mood].days++;
+          }
+        }
+        if(restDays[ds] || !info.hasGoals) continue;
+        const w = weekdayIndex(ds);
+        wdSums[w] += info.percent;
+        wdCounts[w]++;
+      }
+    }
+    const wdAvgs = wdSums.map((s, i) => wdCounts[i] > 0 ? Math.round(s / wdCounts[i]) : 0);
+    let bestWdIdx = 0;
+    wdAvgs.forEach((v, i) => { if(v > wdAvgs[bestWdIdx]) bestWdIdx = i; });
+
+    // Hedef bazlı istatistikler
+    const goalPerf = activeGoals.map(g => {
+      let sched = 0, done = 0;
+      for(let m = 0; m < 12; m++){
+        const dim = new Date(YEAR, m + 1, 0).getDate();
+        for(let d = 1; d <= dim; d++){
+          const ds = `${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+          if(ds > todayStr) continue;
+          if(restDays[ds]) continue;
+          const inf = dayInfoForFilter(ds, g.id);
+          if(inf.hasGoals){
+            sched++;
+            if(inf.percent === 100) done++;
+          }
+        }
+      }
+      const st = calcStreaks(g.id);
+      const pct = sched > 0 ? Math.round((done / sched) * 100) : 0;
+      return { id: g.id, name: g.name.trim(), sched, done, pct, best: st.best, current: st.current };
+    }).sort((a, b) => b.pct - a.pct);
+
+    const topGoal = goalPerf.length ? goalPerf[0] : null;
+    const totalMoodDays = moodStats.good.totalEntries + moodStats.mid.totalEntries + moodStats.bad.totalEntries;
+
+    // 1) KPI Şeridi
+    const kpiGrid = document.createElement('div');
+    kpiGrid.className = 'analytics-kpi-grid';
+    const kpis = [
+      { lbl: 'YILLIK ORTALAMA', val: `%${yearAvg}`, sub: `${activeMonths.length} aktif ay` },
+      { lbl: 'EN VERİMLİ GÜN', val: wdCounts[bestWdIdx] > 0 ? fullDayNames[bestWdIdx] : '—', sub: wdCounts[bestWdIdx] > 0 ? `%${wdAvgs[bestWdIdx]} ortalama` : 'Henüz veri yok' },
+      { lbl: 'EN GÜÇLÜ HEDEF', val: topGoal ? `%${topGoal.pct}` : '—', sub: topGoal ? topGoal.name : 'Hedef tanımlanmadı' },
+      { lbl: 'KAYITLI MODLAR', val: String(totalMoodDays), sub: `${moodStats.good.totalEntries} iyi · ${moodStats.mid.totalEntries} orta · ${moodStats.bad.totalEntries} kötü` }
+    ];
+    kpis.forEach(k => {
+      const card = document.createElement('div');
+      card.className = 'analytics-kpi';
+      const l = document.createElement('span');
+      l.className = 'analytics-kpi-lbl';
+      l.textContent = k.lbl;
+      const v = document.createElement('div');
+      v.className = 'analytics-kpi-val';
+      v.textContent = k.val;
+      const sub = document.createElement('span');
+      sub.className = 'analytics-kpi-sub';
+      sub.textContent = k.sub;
+      card.append(l, v, sub);
+      kpiGrid.appendChild(card);
+    });
+    body.appendChild(kpiGrid);
+
+    // 2) 12 Aylık Trend Grafiği (SVG)
+    const trendPanel = document.createElement('div');
+    trendPanel.className = 'analytics-panel';
+    const trendTitle = document.createElement('h3');
+    trendTitle.className = 'analytics-panel-title';
+    trendTitle.textContent = '12 AYLIK BAŞARI TRENDİ';
+    trendPanel.appendChild(trendTitle);
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 600 160');
+    svg.setAttribute('class', 'trend-svg');
+
+    const padL = 34, padR = 16, padT = 18, padB = 26;
+    const plotW = 600 - padL - padR;
+    const plotH = 160 - padT - padB;
+
+    [0, 50, 100].forEach(level => {
+      const y = padT + plotH - (level / 100) * plotH;
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', String(padL));
+      line.setAttribute('x2', String(600 - padR));
+      line.setAttribute('y1', y.toFixed(1));
+      line.setAttribute('y2', y.toFixed(1));
+      line.setAttribute('stroke', 'rgba(255,255,255,0.10)');
+      line.setAttribute('stroke-dasharray', level === 50 ? '4 4' : '');
+      svg.appendChild(line);
+
+      const lbl = document.createElementNS(svgNS, 'text');
+      lbl.setAttribute('x', String(padL - 6));
+      lbl.setAttribute('y', (y + 3.5).toFixed(1));
+      lbl.setAttribute('text-anchor', 'end');
+      lbl.setAttribute('fill', 'var(--muted)');
+      lbl.setAttribute('font-size', '9.5');
+      lbl.textContent = level + '%';
+      svg.appendChild(lbl);
+    });
+
+    const pts = monthData.map((md, idx) => {
+      const x = padL + (idx / 11) * plotW;
+      const y = padT + plotH - (md.avgPercent / 100) * plotH;
+      return { x, y, pct: md.avgPercent, name: monthShortNames[idx], active: md.activeGoalDays > 0 };
+    });
+
+    const defs = document.createElementNS(svgNS, 'defs');
+    const aGrad = document.createElementNS(svgNS, 'linearGradient');
+    aGrad.setAttribute('id', 'analyticsAreaGrad');
+    aGrad.setAttribute('x1', '0%'); aGrad.setAttribute('y1', '0%');
+    aGrad.setAttribute('x2', '0%'); aGrad.setAttribute('y2', '100%');
+    const st1 = document.createElementNS(svgNS, 'stop');
+    st1.setAttribute('offset', '0%');
+    st1.setAttribute('stop-color', 'var(--accent)');
+    st1.setAttribute('stop-opacity', '0.35');
+    const st2 = document.createElementNS(svgNS, 'stop');
+    st2.setAttribute('offset', '100%');
+    st2.setAttribute('stop-color', 'var(--accent)');
+    st2.setAttribute('stop-opacity', '0.02');
+    aGrad.append(st1, st2);
+    defs.appendChild(aGrad);
+    svg.appendChild(defs);
+
+    const baseY = padT + plotH;
+    const areaD = `M ${pts[0].x.toFixed(1)} ${baseY} ` +
+      pts.map(p => `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') +
+      ` L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} Z`;
+    const areaPath = document.createElementNS(svgNS, 'path');
+    areaPath.setAttribute('d', areaD);
+    areaPath.setAttribute('fill', 'url(#analyticsAreaGrad)');
+    svg.appendChild(areaPath);
+
+    const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    const linePath = document.createElementNS(svgNS, 'path');
+    linePath.setAttribute('d', lineD);
+    linePath.setAttribute('fill', 'none');
+    linePath.setAttribute('stroke', 'var(--accent-bright)');
+    linePath.setAttribute('stroke-width', '2.4');
+    linePath.setAttribute('stroke-linecap', 'round');
+    linePath.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(linePath);
+
+    pts.forEach(p => {
+      const c = document.createElementNS(svgNS, 'circle');
+      c.setAttribute('cx', p.x.toFixed(1));
+      c.setAttribute('cy', p.y.toFixed(1));
+      c.setAttribute('r', p.active ? '4' : '2.6');
+      c.setAttribute('fill', p.active ? 'var(--accent-bright)' : 'rgba(255,255,255,0.28)');
+      svg.appendChild(c);
+
+      if(p.pct > 0){
+        const valT = document.createElementNS(svgNS, 'text');
+        valT.setAttribute('x', p.x.toFixed(1));
+        valT.setAttribute('y', (p.y - 8).toFixed(1));
+        valT.setAttribute('text-anchor', 'middle');
+        valT.setAttribute('fill', 'var(--accent-soft)');
+        valT.setAttribute('font-size', '9.5');
+        valT.setAttribute('font-weight', '700');
+        valT.textContent = p.pct + '%';
+        svg.appendChild(valT);
+      }
+
+      const mT = document.createElementNS(svgNS, 'text');
+      mT.setAttribute('x', p.x.toFixed(1));
+      mT.setAttribute('y', String(160 - 6));
+      mT.setAttribute('text-anchor', 'middle');
+      mT.setAttribute('fill', 'var(--muted)');
+      mT.setAttribute('font-size', '10');
+      mT.textContent = p.name;
+      svg.appendChild(mT);
+    });
+    trendPanel.appendChild(svg);
+    body.appendChild(trendPanel);
+
+    // 3) İki Sütunlu Detay: Sol Hedef Bazlı Oranlar | Sağ Haftanın Günleri & Mod İlişkisi
+    const twoCol = document.createElement('div');
+    twoCol.className = 'analytics-two-col';
+
+    const goalPanel = document.createElement('div');
+    goalPanel.className = 'analytics-panel';
+    const goalTitle = document.createElement('h3');
+    goalTitle.className = 'analytics-panel-title';
+    goalTitle.textContent = 'HEDEF BAZLI BAŞARI ORANLARI';
+    goalPanel.appendChild(goalTitle);
+
+    if(goalPerf.length === 0){
+      const em = document.createElement('div');
+      em.className = 'modal-empty';
+      em.textContent = 'Henüz isimlendirilmiş hedef yok. ⋮ menüsünden hedef tanımladığında oranlar burada listelenir.';
+      goalPanel.appendChild(em);
+    } else {
+      const list = document.createElement('div');
+      list.className = 'analytics-bar-list';
+      goalPerf.forEach(gp => {
+        const row = document.createElement('div');
+        row.className = 'analytics-bar-row';
+        const top = document.createElement('div');
+        top.className = 'analytics-bar-top';
+        const n = document.createElement('span');
+        n.className = 'analytics-bar-name';
+        n.textContent = gp.name;
+        const meta = document.createElement('span');
+        meta.className = 'analytics-bar-meta';
+        meta.textContent = `%${gp.pct} · ${gp.done}/${gp.sched}g · Seri ${gp.best}g`;
+        top.append(n, meta);
+        const track = document.createElement('div');
+        track.className = 'analytics-bar-track';
+        const fill = document.createElement('div');
+        fill.className = 'analytics-bar-fill';
+        fill.style.width = `${gp.pct}%`;
+        track.appendChild(fill);
+        row.append(top, track);
+        list.appendChild(row);
+      });
+      goalPanel.appendChild(list);
+    }
+
+    const wdPanel = document.createElement('div');
+    wdPanel.className = 'analytics-panel';
+    const wdTitle = document.createElement('h3');
+    wdTitle.className = 'analytics-panel-title';
+    wdTitle.textContent = 'HAFTANIN GÜNLERİ & MOD İLİŞKİSİ';
+    wdPanel.appendChild(wdTitle);
+
+    const wdBars = document.createElement('div');
+    wdBars.className = 'weekday-bars';
+    dayLetters.forEach((dl, idx) => {
+      const col = document.createElement('div');
+      const isBest = wdCounts[idx] > 0 && idx === bestWdIdx;
+      col.className = 'weekday-col' + (isBest ? ' best' : '');
+      const pct = document.createElement('span');
+      pct.className = 'weekday-pct';
+      pct.textContent = wdCounts[idx] > 0 ? `%${wdAvgs[idx]}` : '—';
+      const track = document.createElement('div');
+      track.className = 'weekday-track';
+      const fill = document.createElement('div');
+      fill.className = 'weekday-fill';
+      fill.style.height = `${wdAvgs[idx]}%`;
+      track.appendChild(fill);
+      const lbl = document.createElement('span');
+      lbl.className = 'weekday-lbl';
+      lbl.textContent = dl;
+      col.append(pct, track, lbl);
+      wdBars.appendChild(col);
+    });
+    wdPanel.appendChild(wdBars);
+
+    const moodGrid = document.createElement('div');
+    moodGrid.className = 'mood-corr-grid';
+    ['good', 'mid', 'bad'].forEach(k => {
+      const ms = moodStats[k];
+      const avg = ms.days > 0 ? Math.round(ms.sum / ms.days) : 0;
+      const card = document.createElement('div');
+      card.className = 'mood-corr-card';
+      const lbl = document.createElement('div');
+      lbl.className = 'mood-corr-lbl';
+      lbl.textContent = ms.label;
+      const pct = document.createElement('div');
+      pct.className = 'mood-corr-pct';
+      pct.textContent = ms.days > 0 ? `%${avg}` : '—';
+      const cnt = document.createElement('div');
+      cnt.className = 'mood-corr-cnt';
+      cnt.textContent = `${ms.totalEntries} gün`;
+      card.append(lbl, pct, cnt);
+      moodGrid.appendChild(card);
+    });
+    wdPanel.appendChild(moodGrid);
+
+    twoCol.append(goalPanel, wdPanel);
+    body.appendChild(twoCol);
+  }, 'analytics-modal-box');
+}
+
+// ---------- Günlük Mod & Notlar Arama Arşivi ----------
+function openJournalArchiveModal(){
+  let moodFilter = 'all';
+  let searchQuery = '';
+
+  openModal('Mod & Not Arşivi', (body) => {
+    const controls = document.createElement('div');
+    controls.className = 'archive-controls';
+
+    const searchInput = document.createElement('input');
+    searchInput.type = 'search';
+    searchInput.className = 'archive-search';
+    searchInput.placeholder = 'Notlarda veya şükrettiklerinde ara...';
+    searchInput.setAttribute('aria-label', 'Günlük notlarda ara');
+
+    const tabs = document.createElement('div');
+    tabs.className = 'archive-mood-tabs';
+    const tabDefs = [
+      { id: 'all', label: 'Tümü' },
+      { id: 'good', label: '😊 İyi' },
+      { id: 'mid', label: '😐 Orta' },
+      { id: 'bad', label: '😔 Kötü' }
+    ];
+    const listWrap = document.createElement('div');
+    listWrap.className = 'archive-list';
+
+    function renderArchiveList(){
+      const allEntries = Object.keys(journals)
+        .sort((a, b) => b.localeCompare(a))
+        .map(ds => ({ dateStr: ds, entry: journals[ds] || {} }))
+        .filter(({ entry }) => {
+          if(moodFilter !== 'all' && entry.mood !== moodFilter) return false;
+          if(searchQuery){
+            const q = searchQuery.toLocaleLowerCase('tr-TR');
+            const f = (entry.feeling || '').toLocaleLowerCase('tr-TR');
+            const g = (entry.gratitude || '').toLocaleLowerCase('tr-TR');
+            return f.includes(q) || g.includes(q);
+          }
+          return true;
+        });
+
+      listWrap.innerHTML = '';
+      if(allEntries.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'schedule-empty';
+        const msg = document.createElement('span');
+        msg.textContent = Object.keys(journals).length === 0
+          ? 'Henüz günlük mod veya not kaydedilmedi. Bugünün penceresinden ilk kaydını ekleyebilirsin.'
+          : 'Arama ve mod filtresine uygun kayıt bulunamadı.';
+        empty.appendChild(msg);
+        if(Object.keys(journals).length === 0){
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'today-open-btn';
+          btn.textContent = 'Bugüne Yaz';
+          btn.addEventListener('click', () => { closeModal(); openDayModal(todayStr); });
+          empty.appendChild(btn);
+        }
+        listWrap.appendChild(empty);
+        return;
+      }
+
+      allEntries.forEach(({ dateStr, entry }) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'archive-card';
+
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const wd = weekdayIndex(dateStr);
+        const mName = monthNames[(m - 1)] || '';
+        const niceM = mName.charAt(0) + mName.slice(1).toLocaleLowerCase('tr-TR');
+        const pct = restDays[dateStr] ? 'Dinlenme' : `%${dayInfo(dateStr).percent}`;
+        const moodTxt = moodLabelMap[entry.mood] || 'Mod yok';
+
+        const head = document.createElement('div');
+        head.className = 'archive-card-head';
+        const dt = document.createElement('span');
+        dt.className = 'archive-card-date';
+        dt.textContent = `${d} ${niceM} ${y} · ${fullDayNames[wd]}`;
+        const meta = document.createElement('span');
+        meta.className = 'archive-card-meta';
+        meta.textContent = `${moodTxt} · ${pct}`;
+        head.append(dt, meta);
+        card.appendChild(head);
+
+        if(entry.feeling && entry.feeling.trim()){
+          const l1 = document.createElement('div');
+          l1.className = 'archive-card-line';
+          const lbl = document.createElement('span');
+          lbl.className = 'archive-card-lbl';
+          lbl.textContent = 'His: ';
+          l1.append(lbl, document.createTextNode(entry.feeling.trim()));
+          card.appendChild(l1);
+        }
+        if(entry.gratitude && entry.gratitude.trim()){
+          const l2 = document.createElement('div');
+          l2.className = 'archive-card-line';
+          const lbl = document.createElement('span');
+          lbl.className = 'archive-card-lbl';
+          lbl.textContent = 'Şükür: ';
+          l2.append(lbl, document.createTextNode(entry.gratitude.trim()));
+          card.appendChild(l2);
+        }
+
+        card.addEventListener('click', () => {
+          closeModal();
+          openDayModal(dateStr);
+        });
+        listWrap.appendChild(card);
+      });
+    }
+
+    tabDefs.forEach(td => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'archive-mood-tab' + (moodFilter === td.id ? ' active' : '');
+      btn.textContent = td.label;
+      btn.addEventListener('click', () => {
+        moodFilter = td.id;
+        tabs.querySelectorAll('.archive-mood-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderArchiveList();
+      });
+      tabs.appendChild(btn);
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value.trim();
+      renderArchiveList();
+    });
+
+    controls.append(searchInput, tabs);
+    body.append(controls, listWrap);
+    renderArchiveList();
+  }, 'archive-modal-box');
 }
 
 // ---------- Hatırlatıcı döngüsü (sayfa açıkken) ----------
@@ -4652,15 +6227,20 @@ function initGlass3DInteractions(){
 (function init(){
   loadState();
   selectedRoutineDay = weekdayIndex(todayStr);
+  renderGoalFilterOptions();
   renderRoutineEditor();
   renderGrid();
   renderStats();
+  renderTodayCockpit();
   initGlass3DInteractions();
   initCloudSync();
+  setInterval(() => {
+    if(document.visibilityState === 'visible') renderTodayCockpit();
+  }, 60000);
   setTimeout(() => {
     isInitialEnterPhase = false;
     document.querySelectorAll('.enter-3d').forEach(el => el.classList.remove('enter-3d'));
-  }, 1250);
+  }, 1350);
 })();
 </script>
 </body>
