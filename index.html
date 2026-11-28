@@ -734,6 +734,151 @@ h1{
   line-height: 1.45;
   font-variant-numeric: tabular-nums;
 }
+.futures-mid-section{
+  flex: 1;
+  min-width: 0;
+  border-top: 1px solid var(--panel-line);
+  padding-top: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.futures-mini-kpis{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.futures-mini-kpi{
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 8px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.futures-mini-kpi:last-child{
+  padding-right: 0;
+  border-right: none;
+}
+.futures-mini-kpi-lbl{
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.futures-mini-kpi-val{
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--parchment);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.futures-goal-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.futures-goal-hint{
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.futures-goal-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+  max-height: 186px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+@media (max-width: 560px){
+  .futures-goal-grid{ grid-template-columns: 1fr; max-height: 220px; }
+  .futures-mini-kpis{ gap: 6px; }
+}
+.futures-goal-row{
+  appearance: none;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 6px 9px;
+  color: var(--parchment);
+  font-family: var(--sans);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+.futures-goal-row:hover{
+  background: rgba(var(--accent-rgb), 0.10);
+  border-color: rgba(var(--accent-rgb), 0.34);
+}
+.futures-goal-row.is-filtered{
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.62);
+}
+.futures-goal-row.is-dimmed{
+  opacity: 0.54;
+}
+.futures-goal-row.is-dimmed:hover{
+  opacity: 0.92;
+}
+.futures-goal-top{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.futures-goal-name{
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--parchment);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.futures-goal-meta{
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.futures-goal-track{
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.futures-goal-fill{
+  height: 100%;
+  border-radius: 999px;
+  transition: width .32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.futures-mid-empty{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed var(--panel-line);
+  font-size: 12px;
+  color: var(--muted);
+}
 .futures-strip{
   min-width: 0;
   border-top: 1px solid var(--panel-line);
@@ -2391,6 +2536,7 @@ h1{
             <div class="futures-breakdown" id="summaryMonthBreakdown">Henüz hedefli gün verisi yok</div>
           </div>
         </div>
+        <div class="futures-mid-section" id="summaryMiddleMount"></div>
         <div class="futures-strip">
           <div class="futures-strip-head">
             <span class="futures-strip-label">AYLIK BAŞARI ORANLARI (DİNLENME HARİÇ)</span>
@@ -5027,12 +5173,72 @@ function renderMilestoneStrip(streakInfo){
   });
 }
 
+function calcSelectedMonthBreakdown(monthIndex, filterId = activeGoalFilter){
+  const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+  let monthBestStreak = 0;
+  let run = 0;
+  for(let d = 1; d <= daysInMonth; d++){
+    const ds = `${YEAR}-${String(monthIndex + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    if(restDays[ds]) continue;
+    const info = dayInfoForFilter(ds, filterId);
+    if(info.percent === 100){
+      run++;
+      if(run > monthBestStreak) monthBestStreak = run;
+    } else {
+      run = 0;
+    }
+  }
+
+  let yearPctSum = 0;
+  let yearActiveCount = 0;
+  for(let m = 0; m < 12; m++){
+    const dim = new Date(YEAR, m + 1, 0).getDate();
+    for(let d = 1; d <= dim; d++){
+      const ds = `${YEAR}-${String(m + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if(ds > todayStr) break;
+      if(restDays[ds]) continue;
+      const info = dayInfoForFilter(ds, filterId);
+      if(info.hasGoals){
+        yearPctSum += info.percent;
+        yearActiveCount++;
+      }
+    }
+  }
+  const yearAvgPct = yearActiveCount > 0 ? Math.round(yearPctSum / yearActiveCount) : 0;
+
+  const namedGoals = goals.filter(g => g.name && g.name.trim() !== '');
+  const perGoal = namedGoals.map(g => {
+    let plannedCount = 0;
+    let doneCount = 0;
+    for(let d = 1; d <= daysInMonth; d++){
+      const ds = `${YEAR}-${String(monthIndex + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if(restDays[ds]) continue;
+      const wd = weekdayIndex(ds);
+      const skipped = skipDays[ds] || [];
+      if(!g.days.includes(wd) || skipped.includes(g.id)) continue;
+      plannedCount++;
+      if((completions[ds] || []).includes(g.id)) doneCount++;
+    }
+    const percent = plannedCount > 0 ? Math.round((doneCount / plannedCount) * 100) : 0;
+    return {
+      id: g.id,
+      name: g.name.trim(),
+      doneCount,
+      plannedCount,
+      percent
+    };
+  });
+
+  return { monthBestStreak, yearAvgPct, perGoal };
+}
+
 function renderMonthlySummary(streakInfo){
   const ringMount = document.getElementById('summaryRingMount');
   const kickerEl = document.getElementById('summaryMonthKicker');
   const titleEl = document.getElementById('summaryMonthTitle');
   const statusEl = document.getElementById('summaryStatusText');
   const breakdownEl = document.getElementById('summaryMonthBreakdown');
+  const middleEl = document.getElementById('summaryMiddleMount');
   const stripEl = document.getElementById('summaryMonthStrip');
   const resetBtn = document.getElementById('summaryResetMonthBtn');
   if(!ringMount || !stripEl) return;
@@ -5059,6 +5265,99 @@ function renderMonthlySummary(streakInfo){
       : 'Bu ay için hedefler tanımlandığında ortalama burada görünür';
   } else {
     breakdownEl.textContent = `${mp.fullDays} tam · ${mp.partialDays} yarım · ${mp.restCount} dinlenme · ${mp.activeGoalDays} hedefli gün ortalaması`;
+  }
+
+  if(middleEl){
+    middleEl.innerHTML = '';
+    const md = calcSelectedMonthBreakdown(selectedSummaryMonth, activeGoalFilter);
+
+    const kpiStrip = document.createElement('div');
+    kpiStrip.className = 'futures-mini-kpis';
+    const kpis = [
+      { label: 'Yıllık Tempo', val: `%${md.yearAvgPct}` },
+      { label: 'Ay İçi En İyi Seri', val: `${md.monthBestStreak} gün` },
+      { label: 'Tam + Yarım Gün', val: `${mp.fullDays + mp.partialDays}/${mp.activeGoalDays}` }
+    ];
+    kpis.forEach(item => {
+      const box = document.createElement('div');
+      box.className = 'futures-mini-kpi';
+      const l = document.createElement('span');
+      l.className = 'futures-mini-kpi-lbl';
+      l.textContent = item.label;
+      const v = document.createElement('span');
+      v.className = 'futures-mini-kpi-val';
+      v.textContent = item.val;
+      box.append(l, v);
+      kpiStrip.appendChild(box);
+    });
+    middleEl.appendChild(kpiStrip);
+
+    const goalHead = document.createElement('div');
+    goalHead.className = 'futures-goal-head';
+    const goalLbl = document.createElement('span');
+    goalLbl.className = 'futures-strip-label';
+    goalLbl.textContent = `${monthNames[selectedSummaryMonth]} HEDEF DAĞILIMI`;
+    const goalHint = document.createElement('span');
+    goalHint.className = 'futures-goal-hint';
+    goalHint.textContent = activeGoalFilter === 'all' ? 'Filtrelemek için tıkla' : 'Tekrar tıkla: Tümü';
+    goalHead.append(goalLbl, goalHint);
+    middleEl.appendChild(goalHead);
+
+    if(md.perGoal.length === 0){
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'futures-mid-empty';
+      const msg = document.createElement('span');
+      msg.textContent = 'Seçili ayda görüntülenecek aktif hedef henüz tanımlı değil.';
+      const setBtn = document.createElement('button');
+      setBtn.type = 'button';
+      setBtn.className = 'today-open-btn';
+      setBtn.textContent = 'Hedef Belirle';
+      setBtn.addEventListener('click', openGoalsModal);
+      emptyBox.append(msg, setBtn);
+      middleEl.appendChild(emptyBox);
+    } else {
+      const gGrid = document.createElement('div');
+      gGrid.className = 'futures-goal-grid';
+      md.perGoal.forEach(g => {
+        const gPal = getProgressPalette(g.percent, g.plannedCount > 0);
+        const isSel = activeGoalFilter === g.id;
+        const isDim = activeGoalFilter !== 'all' && !isSel;
+        const rowBtn = document.createElement('button');
+        rowBtn.type = 'button';
+        rowBtn.className = 'futures-goal-row' + (isSel ? ' is-filtered' : '') + (isDim ? ' is-dimmed' : '');
+        rowBtn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+        rowBtn.title = `${g.name}: ${g.doneCount}/${g.plannedCount} gün (%${g.percent}) — Takvimi filtrelemek için tıkla`;
+
+        const top = document.createElement('div');
+        top.className = 'futures-goal-top';
+        const nm = document.createElement('span');
+        nm.className = 'futures-goal-name';
+        nm.textContent = g.name;
+        const meta = document.createElement('span');
+        meta.className = 'futures-goal-meta';
+        meta.textContent = g.plannedCount > 0 ? `${g.doneCount}/${g.plannedCount} · %${g.percent}` : 'Pasif';
+        if(g.percent > 0 && g.plannedCount > 0) meta.style.color = gPal.text;
+        top.append(nm, meta);
+
+        const track = document.createElement('div');
+        track.className = 'futures-goal-track';
+        const fill = document.createElement('div');
+        fill.className = 'futures-goal-fill';
+        fill.style.width = `${g.percent}%`;
+        fill.style.background = gPal.bar;
+        track.appendChild(fill);
+
+        rowBtn.append(top, track);
+        rowBtn.addEventListener('click', () => {
+          activeGoalFilter = (activeGoalFilter === g.id) ? 'all' : g.id;
+          if(goalFilterSelectEl) goalFilterSelectEl.value = activeGoalFilter;
+          renderGrid();
+          renderStats();
+        });
+        gGrid.appendChild(rowBtn);
+      });
+      middleEl.appendChild(gGrid);
+    }
   }
 
   if(resetBtn){
