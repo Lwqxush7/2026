@@ -170,8 +170,17 @@ html[data-theme="gold"]{
   --day-full-shadow: 0 2px 12px rgba(245,196,81,0.34);
   --day-full-check: #161002;
 }
-*{box-sizing:border-box;}
-html{ background: var(--bg); scroll-behavior: smooth; }
+*{
+  box-sizing:border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar{
+  width: 0;
+  height: 0;
+  display: none;
+}
+html{ background: var(--bg); scroll-behavior: smooth; color-scheme: dark; }
 body{
   margin:0;
   min-height:100vh;
