@@ -2,10 +2,12 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) {}
 
-const APP_CACHE_NAME = 'zincir-kirma-shell-v3';
+const APP_CACHE_NAME = 'zincir-kirma-shell-v4';
 const APP_SHELL_ASSETS = [
   './',
   './index.html',
+  './styles.css',
+  './app-data.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -31,7 +33,7 @@ self.addEventListener('activate', (event) => {
           .filter((k) => k.startsWith('zincir-kirma-') && k !== APP_CACHE_NAME)
           .map((k) => caches.delete(k))
       )
-    )
+    ).then(() => (self.clients && self.clients.claim ? self.clients.claim() : undefined))
   );
 });
 
@@ -45,6 +47,7 @@ self.addEventListener('fetch', (event) => {
   }
   if (reqUrl.origin !== self.location.origin) return;
   if (reqUrl.pathname.indexOf('OneSignal') !== -1) return;
+  if (reqUrl.pathname.startsWith('/api/') || reqUrl.pathname === '/firebase-config.js') return;
 
   if (event.request.mode === 'navigate' || reqUrl.pathname.endsWith('/index.html') || reqUrl.pathname === '/') {
     event.respondWith(

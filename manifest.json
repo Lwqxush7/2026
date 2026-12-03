@@ -1,9 +1,10 @@
 {
+  "id": "/",
   "name": "Zincirini Kırma — Günlük Hedef & Alışkanlık Kokpiti",
-  "short_name": "Zincirini Kırma",
+  "short_name": "Zincir 2026",
   "description": "Günlük hedef, seri zinciri, rutin planlama, analitik ve mod takip kokpiti",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#070e1c",
   "theme_color": "#0b1424",
